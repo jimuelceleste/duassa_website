@@ -6,14 +6,15 @@ import { settings } from '../../lib/settings';
 
 const accessKey = settings.contact_form_access_key;
 const thanksUrl = new URL(withBase('/contact/thanks/'), Astro.site).toString();
+const cardClass = 'rounded-sm border border-rule bg-paper-dark p-6';
 const inputClass = 'mt-1 block w-full rounded-sm border border-slate-300 bg-white px-3 py-2 focus:border-brand-900 focus:outline-none focus:ring-1 focus:ring-brand-900';
 ---
 
 <BaseLayout title="Contact Us" description={`Get in touch with ${settings.full_name}.`}>
   <PageHeader title="Contact Us" intro="Questions, ideas or partnership requests? We'd love to hear from you." />
-  <div class="container-page mt-10 grid gap-12 lg:grid-cols-[1fr_20rem]">
+  <div class={`container-page mt-10 grid gap-8 ${accessKey ? 'lg:grid-cols-[1fr_20rem] lg:gap-12' : ''}`}>
     {
-      accessKey ? (
+      accessKey && (
         <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
           <input type="hidden" name="access_key" value={accessKey} />
           <input type="hidden" name="subject" value={`New message from the ${settings.site_name} website`} />
@@ -48,44 +49,38 @@ const inputClass = 'mt-1 block w-full rounded-sm border border-slate-300 bg-whit
           </label>
           <button type="submit" class="btn-primary">Send message</button>
         </form>
-      ) : (
-        <div class="rounded-sm border border-rule bg-paper-dark p-8">
-          <p class="text-lg text-slate-700">
-            The quickest way to reach us is by email:{' '}
-            {settings.email && <a href={`mailto:${settings.email}`} class="font-semibold text-brand-600 hover:underline">{settings.email}</a>}
-          </p>
-        </div>
       )
     }
-    <aside class="space-y-6 text-sm">
+    <div class={`grid content-start gap-6 ${accessKey ? '' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
       {
         settings.email && (
-          <div>
+          <section class={cardClass}>
             <h2 class="eyebrow">Email</h2>
-            <a href={`mailto:${settings.email}`} class="text-brand-600 hover:underline">{settings.email}</a>
-          </div>
+            {!accessKey && <p class="mt-2 text-slate-700">The quickest way to reach us is by email.</p>}
+            <a href={`mailto:${settings.email}`} class="mt-2 inline-block break-all font-semibold text-brand-600 hover:underline">{settings.email}</a>
+          </section>
         )
       }
       {
         settings.address && (
-          <div>
+          <section class={cardClass}>
             <h2 class="eyebrow">Address</h2>
-            <p class="whitespace-pre-line text-slate-700">{settings.address}</p>
-          </div>
+            <p class="mt-2 whitespace-pre-line text-slate-700">{settings.address}</p>
+          </section>
         )
       }
       {
         settings.social_links.length > 0 && (
-          <div>
+          <section class={cardClass}>
             <h2 class="eyebrow">Follow us</h2>
-            <ul class="mt-1 space-y-1">
+            <ul class="mt-2 space-y-1">
               {settings.social_links.map((link) => (
-                <li><a href={link.url} rel="noopener" class="text-brand-600 hover:underline">{link.label}</a></li>
+                <li><a href={link.url} rel="noopener" class="font-semibold text-brand-600 hover:underline">{link.label}</a></li>
               ))}
             </ul>
-          </div>
+          </section>
         )
       }
-    </aside>
+    </div>
   </div>
 </BaseLayout>

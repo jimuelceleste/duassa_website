@@ -6,7 +6,7 @@ interface Props {
   person: CollectionEntry<'people'>;
 }
 const { person } = Astro.props;
-const { name, role, photo } = person.data;
+const { name, role, photo, program } = person.data;
 const initials = name
   .split(/\s+/)
   .map((part) => part[0])
@@ -29,4 +29,5 @@ const initials = name
     <a href={withBase(`/people/${person.id}/`)} class="entry-link">{name}</a>
   </h3>
   {role && <p class="mt-0.5 text-sm text-slate-500">{role}</p>}
+  {program && <p class="mt-1 text-sm italic text-slate-500">{program}</p>}
 </article>

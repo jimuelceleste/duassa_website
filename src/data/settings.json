@@ -1,11 +1,15 @@
 {
   "site_name": "DUASSA",
   "full_name": "DUASSA",
-  "tagline": "Connecting students, research and community.",
+  "tagline": "DOST-University of Alberta Student Scholars Association",
   "description": "DUASSA is a student organization. Find our latest news, events, research and people here.",
   "home_intro": "Welcome to DUASSA. We bring members together through events, research and community. Read our latest news below, or find out more about who we are.",
+  "home_photo": "/uploads/site/home-group.jpg",
+  "home_photo_alt": "DUASSA members and friends gathered together for the holidays",
+  "home_photo_2": "/uploads/site/home-campus.jpg",
+  "home_photo_2_alt": "The green and gold U sculpture on the University of Alberta campus in winter",
   "email": "dostualbertasa@gmail.com",
-  "address": "",
+  "address": "University of Alberta, Edmonton, Alberta, Canada",
   "timezone": "America/Edmonton",
   "contact_form_access_key": "",
   "social_links": [

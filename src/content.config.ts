@@ -38,6 +38,17 @@ const people = defineCollection({
     email: optionalText,
     website: optionalText,
     linkedin: optionalText,
+    /** Degree being pursued, e.g. "PhD in Soil Science". */
+    program: optionalText,
+    /** Department or faculty, e.g. "Renewable Resources". */
+    department: optionalText,
+    research_focus: optionalText,
+    /** "Message to future iskolar": a short quote shown on the profile. */
+    message: optionalText,
+    /** Who said the message, if it is a quote from someone else. */
+    message_author: optionalText,
+    /** Academic highlights: presentations, awards, publications. One per item. */
+    highlights: z.array(z.string()).nullish().transform((v) => v ?? []),
     /** Lower numbers are shown first within a group. */
     order: z.number().default(100),
   }),

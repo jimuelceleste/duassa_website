@@ -1,7 +1,7 @@
 /** Choice lists shared by the content schema and the pages. Keep in sync with public/admin/config.yml. */
 
 export const PEOPLE_GROUPS = {
-  executive: 'Executive Team',
+  executive: 'Executive Committee',
   member: 'Members',
   advisor: 'Advisors',
   alumni: 'Alumni',

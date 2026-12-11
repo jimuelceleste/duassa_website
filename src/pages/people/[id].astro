@@ -18,7 +18,10 @@ interface Props {
 
 const { person } = Astro.props;
 const { Content } = await render(person);
-const { name, role, group, photo, email, website, linkedin } = person.data;
+const { name, role, group, photo, email, website, linkedin, program, department, research_focus, message, message_author, highlights } = person.data;
+// Skip the department when the degree name already includes it, e.g. "MSc in Earth and Atmospheric Sciences".
+const showDepartment = department && !program?.toLowerCase().includes(department.toLowerCase());
+const study = [program, showDepartment && department].filter(Boolean).join(' · ');
 const posts = (await getPosts()).filter((p) => p.data.authors.some((a) => a.id === person.id));
 const research = (await getResearch()).filter((r) => r.data.members.some((m) => m.id === person.id));
 const links = [
@@ -31,14 +34,15 @@ const links = [
 <BaseLayout title={name} description={role ? `${name}, ${role}` : name} image={photo}>
   <div class="container-page mt-10">
     <a href={withBase('/people/')} class="link-quiet">← All people</a>
-    <div class="mt-6 grid gap-10 md:grid-cols-[16rem_1fr]">
+    <div class="mt-6 grid gap-8 md:grid-cols-[14rem_1fr] md:gap-12">
       <div>
-        {photo && <img src={withBase(photo)} alt={name} class="aspect-square w-64 rounded-sm object-cover" />}
+        {photo && <img src={withBase(photo)} alt={name} class="aspect-square w-56 rounded-sm border border-rule object-cover" />}
       </div>
       <div>
         <p class="eyebrow">{PEOPLE_GROUPS[group]}</p>
         <h1 class="mt-2 font-bold text-4xl text-brand-900">{name}</h1>
-        {role && <p class="mt-2 text-lg text-slate-500">{role}</p>}
+        {role && <p class="mt-1 text-lg font-medium text-slate-700">{role}</p>}
+        {study && <p class="mt-1 text-slate-500">{study}</p>}
         {
           links.length > 0 && (
             <ul class="mt-4 flex flex-wrap gap-3 text-sm">
@@ -46,7 +50,36 @@ const links = [
             </ul>
           )
         }
-        <div class="prose-site mt-6">
+        {
+          research_focus && (
+            <section class="mt-8 max-w-3xl">
+              <h2 class="eyebrow">Research focus</h2>
+              <p class="mt-2 leading-relaxed text-slate-700">{research_focus}</p>
+            </section>
+          )
+        }
+        {
+          highlights.length > 0 && (
+            <section class="mt-6 max-w-3xl">
+              <h2 class="eyebrow">Academic highlights</h2>
+              <ul class="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed text-slate-700 marker:text-slate-300">
+                {highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            </section>
+          )
+        }
+        {
+          message && (
+            <section class="mt-6 max-w-3xl">
+              <h2 class="eyebrow">Message to future iskolar</h2>
+              <blockquote class="mt-3 border-l-2 border-accent-400 pl-5">
+                <p class="text-lg leading-relaxed text-brand-900 italic">“{message}”</p>
+                {message_author && <cite class="mt-2 block text-sm text-slate-500 not-italic">{message_author}</cite>}
+              </blockquote>
+            </section>
+          )
+        }
+        <div class="prose-site mt-6 max-w-3xl">
           <Content />
         </div>
       </div>

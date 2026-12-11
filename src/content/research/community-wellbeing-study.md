@@ -4,9 +4,7 @@ kind: project
 status: ongoing
 year: 2026
 authors_text: ''
-members:
-  - sam-lee
-  - jane-doe
+members: []
 venue: ''
 url: ''
 pdf: ''

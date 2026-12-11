@@ -187,6 +187,9 @@ collections:
     slug: '{{slug}}'
     identifier_field: name
     preview_path: /people/{{slug}}/
+    # Photos uploaded here are saved in public/uploads/people/.
+    media_folder: /public/uploads/people
+    public_folder: /uploads/people
     summary: '{{name}} · {{role}}'
     sortable_fields: [name, group, order]
     view_groups:
@@ -199,7 +202,7 @@ collections:
         widget: select
         default: member
         options:
-          - { label: Executive Team, value: executive }
+          - { label: Executive Committee, value: executive }
           - { label: Members, value: member }
           - { label: Advisors, value: advisor }
           - { label: Alumni, value: alumni }
@@ -207,6 +210,17 @@ collections:
       - { name: email, label: Email, widget: string, required: false }
       - { name: website, label: Website, widget: string, required: false }
       - { name: linkedin, label: LinkedIn, widget: string, required: false }
+      - { name: program, label: Degree program, widget: string, required: false, hint: 'e.g. PhD in Soil Science' }
+      - { name: department, label: Department, widget: string, required: false, hint: 'e.g. Renewable Resources' }
+      - { name: research_focus, label: Research focus, widget: text, required: false }
+      - { name: message, label: Message to future iskolar, widget: text, required: false, hint: 'Without quotation marks.' }
+      - { name: message_author, label: Message author, widget: string, required: false, hint: 'Only if the message quotes someone else.' }
+      - name: highlights
+        label: Academic highlights
+        label_singular: Highlight
+        widget: list
+        required: false
+        field: { name: highlight, label: Highlight, widget: text }
       - { name: order, label: Display order, widget: number, value_type: int, default: 100, hint: 'Lower numbers appear first within the group.' }
       - { name: body, label: Bio, widget: markdown, required: false }
 

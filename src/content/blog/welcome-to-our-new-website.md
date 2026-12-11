@@ -5,8 +5,7 @@ type: announcement
 summary: Our new website is live. Here's where to find announcements, events, research and more.
 cover: ''
 cover_alt: ''
-authors:
-  - jane-doe
+authors: []
 tags:
   - news
 pinned: true

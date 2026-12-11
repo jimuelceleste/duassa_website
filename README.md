@@ -49,6 +49,7 @@ Tips:
 - **Authors and members** are picked from People, so add a person first.
 - **Event times** are entered in Edmonton time (the organization's time zone), whatever time zone you are in.
 - **Images:** uploads are stored in the repository, so please keep them under ~1 MB (resize large photos first).
+- **People photos** go in `public/uploads/people/`, named after the person (e.g. `marlon-mallillin.jpg`). Photos uploaded on a person's page in the admin panel are saved there automatically. Square photos work best.
 
 ---
 
@@ -179,7 +180,8 @@ public/
   admin/index.html             Loads Sveltia CMS
   admin/config.yml             Admin panel forms: one entry per module
   uploads/                     Images and files uploaded in the admin panel
-  CNAME, robots.txt, logo.svg, favicon.svg
+    people/                    Profile photos for the People pages
+  CNAME, robots.txt, logo.png, favicon.svg
 src/
   content.config.ts            Fields of every module (checked at build time)
   content/                     pages/ people/ blog/ events/ research/ (Markdown)

@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/*
+ * Brand colours. Change these to restyle the whole site.
+ * Each colour is used as e.g. bg-brand-700, text-accent-500.
+ */
+@theme {
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d6e4f5;
+  --color-brand-200: #adc8ea;
+  --color-brand-500: #2f6db5;
+  --color-brand-600: #22579a;
+  --color-brand-700: #1b467d;
+  --color-brand-800: #163862;
+  --color-brand-900: #0f2744;
+
+  --color-accent-400: #f2c14e;
+  --color-accent-500: #e0a91f;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-slate-800 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* Reusable classes, used like any Tailwind utility (e.g. class="btn-primary"). */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-brand-700 text-white hover:bg-brand-800;
+}
+@utility btn-secondary {
+  @apply btn border border-brand-200 bg-white text-brand-700 hover:bg-brand-50;
+}
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-wider text-brand-600 uppercase;
+}
+@utility prose-site {
+  @apply prose prose-slate max-w-none prose-headings:text-brand-900 prose-a:text-brand-600 prose-img:rounded-lg;
+}

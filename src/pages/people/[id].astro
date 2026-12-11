@@ -1,0 +1,71 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { PEOPLE_GROUPS } from '../../lib/constants';
+import { getPosts, getResearch } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const people = await getCollection('people');
+  return people.map((person) => ({ params: { id: person.id }, props: { person } }));
+}
+
+interface Props {
+  person: CollectionEntry<'people'>;
+}
+
+const { person } = Astro.props;
+const { Content } = await render(person);
+const { name, role, group, photo, email, website, linkedin } = person.data;
+const posts = (await getPosts()).filter((p) => p.data.authors.some((a) => a.id === person.id));
+const research = (await getResearch()).filter((r) => r.data.members.some((m) => m.id === person.id));
+const links = [
+  email && { href: `mailto:${email}`, label: email },
+  website && { href: website, label: 'Website' },
+  linkedin && { href: linkedin, label: 'LinkedIn' },
+].filter((l): l is { href: string; label: string } => Boolean(l));
+---
+
+<BaseLayout title={name} description={role ? `${name}, ${role}` : name} image={photo}>
+  <div class="container-page mt-12">
+    <a href="/people/" class="text-sm font-semibold text-brand-600 hover:underline">← All people</a>
+    <div class="mt-6 grid gap-10 md:grid-cols-[16rem_1fr]">
+      <div>
+        {photo && <img src={photo} alt={name} class="aspect-square w-64 rounded-xl object-cover" />}
+      </div>
+      <div>
+        <p class="eyebrow">{PEOPLE_GROUPS[group]}</p>
+        <h1 class="mt-1 text-3xl font-bold text-brand-900">{name}</h1>
+        {role && <p class="mt-1 text-lg text-slate-600">{role}</p>}
+        {
+          links.length > 0 && (
+            <ul class="mt-4 flex flex-wrap gap-3 text-sm">
+              {links.map((l) => <li><a href={l.href} rel="noopener" class="btn-secondary">{l.label}</a></li>)}
+            </ul>
+          )
+        }
+        <div class="prose-site mt-6">
+          <Content />
+        </div>
+      </div>
+    </div>
+
+    {
+      research.length > 0 && (
+        <section class="mt-16">
+          <h2 class="text-2xl font-bold text-brand-900">Research</h2>
+          <div class="mt-6 grid gap-6 md:grid-cols-2">{research.map((item) => <ResearchCard item={item} />)}</div>
+        </section>
+      )
+    }
+    {
+      posts.length > 0 && (
+        <section class="mt-16">
+          <h2 class="text-2xl font-bold text-brand-900">Posts</h2>
+          <div class="mt-6 grid gap-6 md:grid-cols-3">{posts.map((post) => <PostCard post={post} />)}</div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

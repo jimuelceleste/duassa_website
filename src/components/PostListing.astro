@@ -1,0 +1,52 @@
+---
+import type { Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import PageHeader from './PageHeader.astro';
+import PostCard from './PostCard.astro';
+import EmptyState from './EmptyState.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  page: Page<CollectionEntry<'blog'>>;
+}
+const { title, intro, page } = Astro.props;
+const path = Astro.url.pathname;
+const tabs = [
+  { href: '/blog/', label: 'All posts' },
+  { href: '/announcements/', label: 'Announcements' },
+];
+---
+
+<PageHeader title={title} intro={intro}>
+<nav aria-label="Post type" class="mt-8 flex gap-2">
+  {
+    tabs.map((tab) => (
+      <a
+        href={tab.href}
+        aria-current={path.startsWith(tab.href) ? 'page' : undefined}
+        class:list={['rounded-full px-4 py-1.5 text-sm font-semibold', path.startsWith(tab.href) ? 'bg-brand-700 text-white' : 'bg-white text-brand-700 hover:bg-brand-100']}
+      >
+        {tab.label}
+      </a>
+    ))
+  }
+</nav>
+</PageHeader>
+
+<div class="container-page mt-12">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {page.data.map((post) => <PostCard post={post} />)}
+  </div>
+  {page.data.length === 0 && <EmptyState message="Nothing posted yet." />}
+
+  {
+    page.lastPage > 1 && (
+      <nav aria-label="Pagination" class="mt-10 flex items-center justify-between">
+        {page.url.prev ? <a href={page.url.prev} class="btn-secondary">← Newer</a> : <span />}
+        <span class="text-sm text-slate-500">Page {page.currentPage} of {page.lastPage}</span>
+        {page.url.next ? <a href={page.url.next} class="btn-secondary">Older →</a> : <span />}
+      </nav>
+    )
+  }
+</div>

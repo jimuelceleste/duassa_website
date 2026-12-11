@@ -1,0 +1,15 @@
+{
+  "site_name": "DUASSA",
+  "full_name": "DUASSA",
+  "tagline": "Connecting students, research and community.",
+  "description": "DUASSA is a student organization. Find our latest announcements, events, research and people here.",
+  "home_intro": "Welcome to DUASSA. We bring members together through events, research and community. Read our latest announcements below, or find out more about who we are.",
+  "email": "hello@duassa.org",
+  "address": "",
+  "timezone": "America/Edmonton",
+  "contact_form_access_key": "",
+  "social_links": [
+    { "label": "Instagram", "url": "https://instagram.com/" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+  ]
+}

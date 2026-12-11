@@ -1,0 +1,63 @@
+---
+import { getEntries, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RESEARCH_KINDS, RESEARCH_STATUSES } from '../../lib/constants';
+import { getResearch } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getResearch();
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: CollectionEntry<'research'>;
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const { title, kind, status, year, authors_text, venue, url, pdf, doi, image, summary } = item.data;
+const members = await getEntries(item.data.members);
+const meta = [RESEARCH_KINDS[kind], status && RESEARCH_STATUSES[status], year].filter(Boolean).join(' · ');
+const doiUrl = doi ? (doi.startsWith('http') ? doi : `https://doi.org/${doi}`) : undefined;
+const links = [
+  url && { href: url, label: 'Read more' },
+  pdf && { href: pdf, label: 'PDF' },
+  doiUrl && { href: doiUrl, label: 'DOI' },
+].filter((l): l is { href: string; label: string } => Boolean(l));
+---
+
+<BaseLayout title={title} description={summary} image={image}>
+  <article class="container-page mt-12">
+    <div class="mx-auto max-w-3xl">
+      <a href="/research/" class="text-sm font-semibold text-brand-600 hover:underline">← All research</a>
+      <p class="eyebrow mt-6">{meta}</p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">{title}</h1>
+      {authors_text && <p class="mt-3 text-slate-700">{authors_text}</p>}
+      {venue && <p class="text-slate-500 italic">{venue}</p>}
+      {
+        links.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-3">
+            {links.map((l) => <li><a href={l.href} rel="noopener" class="btn-secondary">{l.label}</a></li>)}
+          </ul>
+        )
+      }
+      {image && <img src={image} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+      {summary && <p class="mt-8 text-lg text-slate-700">{summary}</p>}
+      <div class="prose-site mt-6">
+        <Content />
+      </div>
+      {
+        members.length > 0 && (
+          <section class="mt-10 border-t border-slate-200 pt-6">
+            <h2 class="text-lg font-semibold text-brand-900">Members involved</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {members.map((m) => (
+                <li><a href={`/people/${m.id}/`} class="btn-secondary">{m.data.name}</a></li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

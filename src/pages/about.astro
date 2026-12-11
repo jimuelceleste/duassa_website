@@ -1,0 +1,20 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const page = await getEntry('pages', 'about');
+if (!page) throw new Error('Missing src/content/pages/about.md');
+const { Content } = await render(page);
+const { title, description, hero_image } = page.data;
+---
+
+<BaseLayout title={title} description={description} image={hero_image}>
+  <PageHeader title={title} intro={description} />
+  <div class="container-page mt-12">
+    {hero_image && <img src={hero_image} alt="" class="mb-10 max-h-[28rem] w-full rounded-xl object-cover" />}
+    <div class="prose-site mx-auto max-w-3xl">
+      <Content />
+    </div>
+  </div>
+</BaseLayout>

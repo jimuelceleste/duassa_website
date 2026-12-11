@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Search" searchable={false}>
+  <PageHeader title="Search" intro="Search posts, events, research and people." />
+  <div class="container-page mt-10">
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <noscript><p class="text-slate-600">Search needs JavaScript to be enabled.</p></noscript>
+    <p id="search-unavailable" class="hidden text-slate-600">Search is available on the published site (run <code>npm run build</code> to generate the index locally).</p>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js" onerror="document.getElementById('search-unavailable').classList.remove('hidden')"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+    });
+  </script>
+</BaseLayout>

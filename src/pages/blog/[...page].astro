@@ -15,6 +15,6 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Blog" description="Stories and announcements." searchable={false}>
-  <PostListing title="Blog" intro="Stories and announcements from our community." page={page} />
+<BaseLayout title="Blog" description="Stories from our community." searchable={false}>
+  <PostListing title="Blog" page={page} />
 </BaseLayout>

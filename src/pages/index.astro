@@ -9,11 +9,8 @@ import EmptyState from '../components/EmptyState.astro';
 import { settings } from '../lib/settings';
 import { getEvents, getNews, getPosts, getResearch } from '../lib/content';
 
-const announcements = (await getPosts('announcement'))
-  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned))
-  .slice(0, 3);
 const latestNews = (await getNews()).slice(0, 3);
-const latestPosts = (await getPosts('blog')).slice(0, 3);
+const latestPosts = (await getPosts()).slice(0, 3);
 const { upcoming } = await getEvents();
 const featuredResearch = (await getResearch()).filter((r) => r.data.featured).slice(0, 2);
 ---
@@ -33,28 +30,14 @@ const featuredResearch = (await getResearch()).filter((r) => r.data.featured).sl
 
   <section class="container-page mt-12">
     <div class="section-head">
-      <h2 class="section-title">Announcements</h2>
-      <a href={withBase('/announcements/')} class="link-quiet">All announcements →</a>
+      <h2 class="section-title">Latest news</h2>
+      <a href={withBase('/news/')} class="link-quiet">All news →</a>
     </div>
     <div>
-      {announcements.map((post) => <PostCard post={post} />)}
+      {latestNews.map((item) => <NewsCard item={item} />)}
     </div>
-    {announcements.length === 0 && <EmptyState message="No announcements yet." />}
+    {latestNews.length === 0 && <EmptyState message="No news yet." />}
   </section>
-
-  {
-    latestNews.length > 0 && (
-      <section class="container-page mt-12">
-        <div class="section-head">
-          <h2 class="section-title">Latest news</h2>
-          <a href={withBase('/news/')} class="link-quiet">All news →</a>
-        </div>
-        <div>
-          {latestNews.map((item) => <NewsCard item={item} />)}
-        </div>
-      </section>
-    )
-  }
 
   <section class="container-page mt-12">
     <div class="section-head">

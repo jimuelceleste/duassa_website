@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
       pubDate: post.data.date,
       description: post.data.summary,
       link: withBase(`/blog/${post.id}/`),
-      categories: post.data.type === 'announcement' ? ['Announcement', ...post.data.tags] : post.data.tags,
+      categories: post.data.tags,
     })),
     ...news.map((item) => ({
       title: item.data.title,

@@ -4,9 +4,9 @@ import { PEOPLE_GROUPS } from './constants';
 
 const isPublished = ({ data }: { data: { draft?: boolean } }) => import.meta.env.DEV || !data.draft;
 
-/** Blog posts and announcements, newest first. Drafts are only shown by `npm run dev`. */
-export async function getPosts(type?: CollectionEntry<'blog'>['data']['type']) {
-  const posts = await getCollection('blog', (entry) => isPublished(entry) && (!type || entry.data.type === type));
+/** Blog posts, newest first. Drafts are only shown by `npm run dev`. */
+export async function getPosts() {
+  const posts = await getCollection('blog', isPublished);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

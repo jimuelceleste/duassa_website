@@ -8,7 +8,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { PEOPLE_GROUPS, POST_TYPES, RESEARCH_KINDS, RESEARCH_STATUSES, keysOf } from './lib/constants';
+import { PEOPLE_GROUPS, RESEARCH_KINDS, RESEARCH_STATUSES, keysOf } from './lib/constants';
 
 const markdown = (base: string) => glob({ pattern: '**/*.md', base: `./src/content/${base}` });
 
@@ -59,19 +59,16 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    type: z.enum(keysOf(POST_TYPES)).default('blog'),
     authors: z.array(reference('people')).nullish().transform((v) => v ?? []),
     summary: optionalText,
     cover: optionalText,
     cover_alt: optionalText,
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),
-    /** Pinned announcements stay at the top of the home page. */
-    pinned: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
 
-/** News: achievements and milestones of members, such as scholarships and awards. */
+/** News: announcements from the organization and achievements of members, such as scholarships and awards. */
 const news = defineCollection({
   loader: markdown('news'),
   schema: z.object({
@@ -113,7 +110,7 @@ const research = defineCollection({
   schema: z.object({
     title: z.string(),
     kind: z.enum(keysOf(RESEARCH_KINDS)).default('project'),
-    status: z.enum(keysOf(RESEARCH_STATUSES)).nullish().transform((v) => v ?? undefined),
+    status: z.preprocess((v) => v || undefined, z.enum(keysOf(RESEARCH_STATUSES)).optional()),
     year: z.number().int().nullish().transform((v) => v ?? undefined),
     /** Free-text author list, for publications with authors outside the organization. */
     authors_text: optionalText,

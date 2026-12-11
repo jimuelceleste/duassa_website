@@ -32,7 +32,8 @@ const ogImage = image ? new URL(withBase(image), Astro.site) : undefined;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+    <link rel="icon" href={withBase('/logo.png')} type="image/png" />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title={`${settings.site_name} news`} href={withBase('/rss.xml')} />
     <meta property="og:type" content="website" />

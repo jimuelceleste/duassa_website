@@ -18,4 +18,4 @@ DUASSA is a student organization that brings members together through events, re
 
 ## Get involved
 
-Follow our [announcements](/announcements/), come to an [event](/events/), or [contact us](/contact/) to learn more about membership.
+Follow our [news](/news/), come to an [event](/events/), or [contact us](/contact/) to learn more about membership.

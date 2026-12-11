@@ -7,11 +7,6 @@ export const PEOPLE_GROUPS = {
   alumni: 'Alumni',
 } as const;
 
-export const POST_TYPES = {
-  blog: 'Blog post',
-  announcement: 'Announcement',
-} as const;
-
 export const RESEARCH_KINDS = {
   project: 'Project',
   publication: 'Publication',

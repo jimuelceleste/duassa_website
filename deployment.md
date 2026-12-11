@@ -141,12 +141,12 @@ Work through this list in the preview (section 4.3) before you push to `main`.
 
 | Check | URL | Expected |
 | ----- | --- | -------- |
-| Home | `/` | Tagline, intro text, latest announcements (pinned ones first) |
+| Home | `/` | Tagline, intro text, latest news, upcoming events, latest blog posts |
 | About | `/about/` | About page content |
 | People | `/people/` | People grouped as Executive Team, Members, Advisors, Alumni |
 | Person | `/people/jane-doe/` | Profile page; links to their posts and research |
-| Blog | `/blog/` | Blog posts and announcements, newest first, with pagination |
-| Announcements | `/announcements/` | Announcements only |
+| News | `/news/` | News items, newest first, with pagination |
+| Blog | `/blog/` | Blog posts, newest first, with pagination |
 | Events | `/events/` | Upcoming events and past events listed separately |
 | Research | `/research/` | Projects and publications |
 | Contact | `/contact/` | A form if a Web3Forms key is set, otherwise the contact email |
@@ -159,7 +159,7 @@ Work through this list in the preview (section 4.3) before you push to `main`.
 You can check every route at once from a second terminal while the preview is running:
 
 ```bash
-for p in / /about/ /people/ /blog/ /announcements/ /events/ /research/ /contact/ /search/ /rss.xml /sitemap-index.xml /admin/ /pagefind/pagefind.js /does-not-exist/; do echo "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:4321$p") $p"; done
+for p in / /about/ /people/ /news/ /blog/ /events/ /research/ /contact/ /search/ /rss.xml /sitemap-index.xml /admin/ /pagefind/pagefind.js /does-not-exist/; do echo "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:4321$p") $p"; done
 ```
 
 Every line should start with `200`, except `/does-not-exist/`, which should be `404`.

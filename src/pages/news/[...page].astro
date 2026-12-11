@@ -17,8 +17,8 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="News" description="Achievements and milestones of our members." searchable={false}>
-  <PageHeader title="News" intro="Celebrating the achievements and milestones of our members." />
+<BaseLayout title="News" description="Announcements from our organization and achievements of our members." searchable={false}>
+  <PageHeader title="News" />
   <div class="container-page mt-4">
     <div>
       {page.data.map((item) => <NewsCard item={item} />)}

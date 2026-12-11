@@ -78,51 +78,11 @@ singletons:
 
 # ─── Collections ────────────────────────────────────────────────────────────────
 collections:
-  - name: announcements
-    label: Announcements
-    label_singular: Announcement
-    icon: campaign
-    description: Official notices. They appear on the home page and in the Blog.
-    folder: src/content/blog
-    filter: { field: type, value: announcement }
-    create: true
-    slug: '{{slug}}'
-    preview_path: /blog/{{slug}}/
-    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
-    sortable_fields: [date, title]
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: date, label: Date, widget: datetime, type: date, default: '{{now}}' }
-      - name: type
-        label: Type
-        widget: select
-        default: announcement
-        options:
-          - { label: Announcement, value: announcement }
-          - { label: Blog post, value: blog }
-      - { name: summary, label: Summary, widget: text, required: false, hint: 'One or two sentences shown on cards and in link previews.' }
-      - { name: cover, label: Cover image, widget: image, required: false }
-      - { name: cover_alt, label: Cover image description, widget: string, required: false, hint: 'Describe the image for screen readers.' }
-      - name: authors
-        label: Authors
-        widget: relation
-        collection: people
-        value_field: '{{slug}}'
-        search_fields: [name]
-        display_fields: [name]
-        multiple: true
-        required: false
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: pinned, label: Pin to top of home page, widget: boolean, default: false, required: false }
-      - { name: draft, label: Draft (hide from the live site), widget: boolean, default: false, required: false }
-      - { name: body, label: Content, widget: markdown }
-
   - name: blog
     label: Blog posts
     label_singular: Blog post
     icon: article
     folder: src/content/blog
-    filter: { field: type, value: blog }
     create: true
     slug: '{{slug}}'
     preview_path: /blog/{{slug}}/
@@ -131,13 +91,6 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: date, label: Date, widget: datetime, type: date, default: '{{now}}' }
-      - name: type
-        label: Type
-        widget: select
-        default: blog
-        options:
-          - { label: Blog post, value: blog }
-          - { label: Announcement, value: announcement }
       - { name: summary, label: Summary, widget: text, required: false, hint: 'One or two sentences shown on cards and in link previews.' }
       - { name: cover, label: Cover image, widget: image, required: false }
       - { name: cover_alt, label: Cover image description, widget: string, required: false, hint: 'Describe the image for screen readers.' }
@@ -151,7 +104,6 @@ collections:
         multiple: true
         required: false
       - { name: tags, label: Tags, widget: list, required: false }
-      - { name: pinned, label: Pin to top of home page, widget: boolean, default: false, required: false }
       - { name: draft, label: Draft (hide from the live site), widget: boolean, default: false, required: false }
       - { name: body, label: Content, widget: markdown }
 
@@ -159,7 +111,7 @@ collections:
     label: News
     label_singular: News item
     icon: newspaper
-    description: Achievements and milestones of members, such as scholarships and awards.
+    description: Announcements from the organization and achievements of members, such as scholarships and awards. The latest news is shown on the home page.
     folder: src/content/news
     create: true
     slug: '{{slug}}'
@@ -174,7 +126,7 @@ collections:
       - { name: date, label: Date, widget: datetime, type: date, default: '{{now}}' }
       - { name: month_only, label: Show month only, widget: boolean, default: false, required: false, hint: 'Shows "August 2026" instead of the full date. Use it when the exact day is not known.' }
       - { name: summary, label: Summary, widget: text, required: false, hint: 'One sentence shown in lists and link previews.' }
-      - { name: image, label: Photo, widget: image, required: false, hint: 'Shown in a circle. A square photo of the person works best.' }
+      - { name: image, label: Photo, widget: image, required: false, hint: 'Shown in a circle. A square image works best.' }
       - { name: image_alt, label: Photo description, widget: string, required: false, hint: 'Describe the photo for screen readers.' }
       - name: people
         label: Members featured

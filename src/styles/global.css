@@ -94,6 +94,10 @@
   @apply decoration-accent-400 decoration-2 underline-offset-4 after:absolute after:inset-0 hover:underline;
 }
 @utility prose-site {
+  @apply prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:decoration-brand-200 prose-a:underline-offset-3 hover:prose-a:decoration-brand-600 prose-blockquote:font-serif prose-blockquote:font-normal prose-blockquote:border-l-2 prose-img:rounded-sm;
+}
+/* Article text colours. Kept outside the utility so the typography plugin defaults do not override them. */
+.prose-site {
   --tw-prose-body: var(--color-slate-800);
   --tw-prose-headings: var(--color-brand-900);
   --tw-prose-links: var(--color-brand-600);
@@ -107,7 +111,6 @@
   --tw-prose-code: var(--color-slate-900);
   --tw-prose-th-borders: var(--color-slate-300);
   --tw-prose-td-borders: var(--color-rule);
-  @apply prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:decoration-brand-200 prose-a:underline-offset-3 hover:prose-a:decoration-brand-600 prose-blockquote:font-serif prose-blockquote:font-normal prose-blockquote:border-l-2 prose-img:rounded-sm;
 }
 
 /* Site search (Pagefind) in the site's colours and fonts. */

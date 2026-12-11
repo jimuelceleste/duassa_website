@@ -23,7 +23,7 @@ backend:
 site_url: https://duassa.org
 display_url: https://duassa.org
 logo:
-  src: /logo.svg
+  src: /logo.png
 
 # Uploaded images and files go here and are served from /uploads/...
 media_folder: public/uploads
@@ -88,7 +88,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /blog/{{slug}}/
-    summary: '{{title}} — {{date}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Title, widget: string }
@@ -126,7 +126,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /blog/{{slug}}/
-    summary: '{{title}} — {{date}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Title, widget: string }
@@ -155,6 +155,48 @@ collections:
       - { name: draft, label: Draft (hide from the live site), widget: boolean, default: false, required: false }
       - { name: body, label: Content, widget: markdown }
 
+  - name: news
+    label: News
+    label_singular: News item
+    icon: newspaper
+    description: Achievements and milestones of members, such as scholarships and awards.
+    folder: src/content/news
+    create: true
+    slug: '{{slug}}'
+    preview_path: /news/{{slug}}/
+    # Images uploaded here are saved in public/uploads/news/.
+    media_folder: /public/uploads/news
+    public_folder: /uploads/news
+    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, default: '{{now}}' }
+      - { name: month_only, label: Show month only, widget: boolean, default: false, required: false, hint: 'Shows "August 2026" instead of the full date. Use it when the exact day is not known.' }
+      - { name: summary, label: Summary, widget: text, required: false, hint: 'One sentence shown in lists and link previews.' }
+      - { name: image, label: Photo, widget: image, required: false, hint: 'Shown in a circle. A square photo of the person works best.' }
+      - { name: image_alt, label: Photo description, widget: string, required: false, hint: 'Describe the photo for screen readers.' }
+      - name: people
+        label: Members featured
+        widget: relation
+        collection: people
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+        hint: 'Links the news to their People page. Leave empty if they are not listed on the People page.'
+      - name: awards
+        label: Awards
+        label_singular: Award
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Award name, widget: string }
+          - { name: url, label: Learn more link, widget: string, required: false }
+      - { name: draft, label: Draft (hide from the live site), widget: boolean, default: false, required: false }
+      - { name: body, label: Content, widget: markdown }
+
   - name: events
     label: Events
     label_singular: Event
@@ -164,7 +206,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /events/{{slug}}/
-    summary: '{{title}} — {{start | date("YYYY-MM-DD")}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{start | date("YYYY-MM-DD")}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [start, title]
     fields:
       - { name: title, label: Title, widget: string }
@@ -187,7 +229,10 @@ collections:
     slug: '{{slug}}'
     identifier_field: name
     preview_path: /people/{{slug}}/
-    summary: '{{name}} — {{role}}'
+    # Photos uploaded here are saved in public/uploads/people/.
+    media_folder: /public/uploads/people
+    public_folder: /uploads/people
+    summary: '{{name}} · {{role}}'
     sortable_fields: [name, group, order]
     view_groups:
       - { label: Group, field: group }
@@ -199,7 +244,7 @@ collections:
         widget: select
         default: member
         options:
-          - { label: Executive Team, value: executive }
+          - { label: Executive Committee, value: executive }
           - { label: Members, value: member }
           - { label: Advisors, value: advisor }
           - { label: Alumni, value: alumni }
@@ -207,6 +252,17 @@ collections:
       - { name: email, label: Email, widget: string, required: false }
       - { name: website, label: Website, widget: string, required: false }
       - { name: linkedin, label: LinkedIn, widget: string, required: false }
+      - { name: program, label: Degree program, widget: string, required: false, hint: 'e.g. PhD in Soil Science' }
+      - { name: department, label: Department, widget: string, required: false, hint: 'e.g. Renewable Resources' }
+      - { name: research_focus, label: Research focus, widget: text, required: false }
+      - { name: message, label: Message to future iskolar, widget: text, required: false, hint: 'Without quotation marks.' }
+      - { name: message_author, label: Message author, widget: string, required: false, hint: 'Only if the message quotes someone else.' }
+      - name: highlights
+        label: Academic highlights
+        label_singular: Highlight
+        widget: list
+        required: false
+        field: { name: highlight, label: Highlight, widget: text }
       - { name: order, label: Display order, widget: number, value_type: int, default: 100, hint: 'Lower numbers appear first within the group.' }
       - { name: body, label: Bio, widget: markdown, required: false }
 
@@ -218,7 +274,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /research/{{slug}}/
-    summary: '{{title}} — {{kind}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{kind}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [title, year]
     view_groups:
       - { label: Type, field: kind }

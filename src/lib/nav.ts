@@ -4,6 +4,7 @@ import { withBase } from './url';
 export const NAV = [
   { href: '/about/', label: 'About' },
   { href: '/people/', label: 'People' },
+  { href: '/news/', label: 'News' },
   { href: '/blog/', label: 'Blog' },
   { href: '/events/', label: 'Events' },
   { href: '/research/', label: 'Research' },

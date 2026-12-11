@@ -38,6 +38,17 @@ const people = defineCollection({
     email: optionalText,
     website: optionalText,
     linkedin: optionalText,
+    /** Degree being pursued, e.g. "PhD in Soil Science". */
+    program: optionalText,
+    /** Department or faculty, e.g. "Renewable Resources". */
+    department: optionalText,
+    research_focus: optionalText,
+    /** "Message to future iskolar": a short quote shown on the profile. */
+    message: optionalText,
+    /** Who said the message, if it is a quote from someone else. */
+    message_author: optionalText,
+    /** Academic highlights: presentations, awards, publications. One per item. */
+    highlights: z.array(z.string()).nullish().transform((v) => v ?? []),
     /** Lower numbers are shown first within a group. */
     order: z.number().default(100),
   }),
@@ -56,6 +67,28 @@ const blog = defineCollection({
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),
     /** Pinned announcements stay at the top of the home page. */
     pinned: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+/** News: achievements and milestones of members, such as scholarships and awards. */
+const news = defineCollection({
+  loader: markdown('news'),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    /** Show "August 2026" instead of the full date, when only the month is known. */
+    month_only: z.boolean().default(false),
+    summary: optionalText,
+    image: optionalText,
+    image_alt: optionalText,
+    /** Members the news is about, linked to their People entries. */
+    people: z.array(reference('people')).nullish().transform((v) => v ?? []),
+    /** Awards or scholarships mentioned, each with an optional "learn more" link. */
+    awards: z
+      .array(z.object({ name: z.string(), url: optionalText }))
+      .nullish()
+      .transform((v) => v ?? []),
     draft: z.boolean().default(false),
   }),
 });
@@ -97,4 +130,4 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { pages, people, blog, events, research };
+export const collections = { pages, people, news, blog, events, research };

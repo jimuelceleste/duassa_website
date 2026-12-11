@@ -4,59 +4,75 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import EventCard from '../components/EventCard.astro';
 import ResearchCard from '../components/ResearchCard.astro';
+import NewsCard from '../components/NewsCard.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { settings } from '../lib/settings';
-import { getEvents, getPosts, getResearch } from '../lib/content';
+import { getEvents, getNews, getPosts, getResearch } from '../lib/content';
 
 const announcements = (await getPosts('announcement'))
   .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned))
   .slice(0, 3);
+const latestNews = (await getNews()).slice(0, 3);
 const latestPosts = (await getPosts('blog')).slice(0, 3);
 const { upcoming } = await getEvents();
 const featuredResearch = (await getResearch()).filter((r) => r.data.featured).slice(0, 2);
 ---
 
 <BaseLayout searchable={false}>
-  <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 text-white">
-    <div class="container-page py-20 md:py-28">
-      <p class="text-sm font-semibold tracking-wider text-accent-400 uppercase">{settings.site_name}</p>
-      <h1 class="mt-3 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">{settings.tagline || settings.full_name}</h1>
-      {settings.home_intro && <p class="mt-6 max-w-2xl text-lg text-brand-100">{settings.home_intro}</p>}
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={withBase('/about/')} class="btn bg-accent-400 text-brand-900 hover:bg-accent-500">About us</a>
-        <a href={withBase('/events/')} class="btn border border-white/40 text-white hover:bg-white/10">Upcoming events</a>
+  <section class="border-b border-rule">
+    <div class="container-page py-12 md:py-16">
+      <p class="text-sm font-medium tracking-[0.18em] text-slate-500 uppercase">{settings.site_name}</p>
+      <h1 class="mt-3 max-w-3xl font-bold text-4xl leading-[1.1] tracking-tight text-brand-900 md:text-[3.4rem]">{settings.tagline || settings.full_name}</h1>
+      {settings.home_intro && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-500">{settings.home_intro}</p>}
+      <div class="mt-7 flex flex-wrap items-center gap-6">
+        <a href={withBase('/about/')} class="btn-primary">About us</a>
+        <a href={withBase('/events/')} class="text-sm font-semibold text-brand-900 underline decoration-slate-300 underline-offset-[6px] hover:decoration-brand-900">Upcoming events →</a>
       </div>
     </div>
   </section>
 
-  <section class="container-page mt-16">
-    <div class="flex items-end justify-between gap-4">
-      <h2 class="text-2xl font-bold text-brand-900">Announcements</h2>
-      <a href={withBase('/announcements/')} class="text-sm font-semibold text-brand-600 hover:underline">All announcements →</a>
+  <section class="container-page mt-12">
+    <div class="section-head">
+      <h2 class="section-title">Announcements</h2>
+      <a href={withBase('/announcements/')} class="link-quiet">All announcements →</a>
     </div>
-    <div class="mt-6 grid gap-6 md:grid-cols-3">
+    <div>
       {announcements.map((post) => <PostCard post={post} />)}
     </div>
     {announcements.length === 0 && <EmptyState message="No announcements yet." />}
   </section>
 
-  <section class="container-page mt-16">
-    <div class="flex items-end justify-between gap-4">
-      <h2 class="text-2xl font-bold text-brand-900">Upcoming events</h2>
-      <a href={withBase('/events/')} class="text-sm font-semibold text-brand-600 hover:underline">All events →</a>
+  {
+    latestNews.length > 0 && (
+      <section class="container-page mt-12">
+        <div class="section-head">
+          <h2 class="section-title">Latest news</h2>
+          <a href={withBase('/news/')} class="link-quiet">All news →</a>
+        </div>
+        <div>
+          {latestNews.map((item) => <NewsCard item={item} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container-page mt-12">
+    <div class="section-head">
+      <h2 class="section-title">Upcoming events</h2>
+      <a href={withBase('/events/')} class="link-quiet">All events →</a>
     </div>
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
+    <div>
       {upcoming.slice(0, 4).map((event) => <EventCard event={event} />)}
     </div>
     {upcoming.length === 0 && <EmptyState message="No upcoming events right now. Check back soon!" />}
   </section>
 
-  <section class="container-page mt-16">
-    <div class="flex items-end justify-between gap-4">
-      <h2 class="text-2xl font-bold text-brand-900">From the blog</h2>
-      <a href={withBase('/blog/')} class="text-sm font-semibold text-brand-600 hover:underline">All posts →</a>
+  <section class="container-page mt-12">
+    <div class="section-head">
+      <h2 class="section-title">From the blog</h2>
+      <a href={withBase('/blog/')} class="link-quiet">All posts →</a>
     </div>
-    <div class="mt-6 grid gap-6 md:grid-cols-3">
+    <div>
       {latestPosts.map((post) => <PostCard post={post} />)}
     </div>
     {latestPosts.length === 0 && <EmptyState message="No blog posts yet." />}
@@ -64,12 +80,12 @@ const featuredResearch = (await getResearch()).filter((r) => r.data.featured).sl
 
   {
     featuredResearch.length > 0 && (
-      <section class="container-page mt-16">
-        <div class="flex items-end justify-between gap-4">
-          <h2 class="text-2xl font-bold text-brand-900">Featured research</h2>
-          <a href={withBase('/research/')} class="text-sm font-semibold text-brand-600 hover:underline">All research →</a>
+      <section class="container-page mt-12">
+        <div class="section-head">
+          <h2 class="section-title">Featured research</h2>
+          <a href={withBase('/research/')} class="link-quiet">All research →</a>
         </div>
-        <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <div>
           {featuredResearch.map((item) => <ResearchCard item={item} />)}
         </div>
       </section>

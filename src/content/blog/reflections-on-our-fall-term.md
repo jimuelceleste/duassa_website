@@ -5,8 +5,7 @@ type: blog
 summary: A look back at what our members accomplished this term.
 cover: ''
 cover_alt: ''
-authors:
-  - sam-lee
+authors: []
 tags:
   - community
 pinned: false

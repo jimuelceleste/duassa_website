@@ -5,8 +5,7 @@ type: announcement
 summary: We're looking for volunteers to help run events next term.
 cover: ''
 cover_alt: ''
-authors:
-  - alex-smith
+authors: []
 tags: []
 pinned: false
 draft: false

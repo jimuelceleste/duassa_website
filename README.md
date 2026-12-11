@@ -8,6 +8,7 @@ The website for **duassa.org**. It is a static site built with [Astro](https://a
 | Home     | `/`                                      | Site settings (intro text)      |
 | About    | `/about/`                                | About page                      |
 | People   | `/people/`, `/people/<name>/`            | People                          |
+| News     | `/news/`, `/news/<item>/`                | News                            |
 | Blog     | `/blog/`, `/announcements/`, `/blog/<post>/` | Blog posts, Announcements   |
 | Events   | `/events/`, `/events/<event>/`           | Events                          |
 | Research | `/research/`, `/research/<item>/`        | Research                        |
@@ -37,18 +38,20 @@ Editor at duassa.org/admin ──saves──▶ commit to `main` on GitHub
 ## For editors
 
 1. Go to **https://duassa.org/admin/** and sign in.
-2. Pick a section on the left (Announcements, Blog posts, Events, People, Research, About page, Site settings).
+2. Pick a section on the left (Announcements, Blog posts, News, Events, People, Research, About page, Site settings).
 3. Click **New** to add something, or click an existing item to edit it.
 4. Click **Save**. The change is live in about two minutes.
 
 Tips:
 
 - **Announcements vs blog posts:** both appear on the Blog page. Announcements are also shown on the home page.
+- **News** is for members' achievements and milestones, such as scholarships and awards. The latest news is shown on the home page, and news linked to a member also appears on their People page.
   Tick **Pin to top of home page** to keep an important announcement first.
 - **Drafts:** tick **Draft** to save something without publishing it.
 - **Authors and members** are picked from People, so add a person first.
 - **Event times** are entered in Edmonton time (the organization's time zone), whatever time zone you are in.
 - **Images:** uploads are stored in the repository, so please keep them under ~1 MB (resize large photos first).
+- **People photos** go in `public/uploads/people/`, named after the person (e.g. `marlon-mallillin.jpg`). Photos uploaded on a person's page in the admin panel are saved there automatically. Square photos work best.
 
 ---
 
@@ -134,8 +137,9 @@ public: it only allows sending messages to your inbox.
 
 - Replace the sample content: the About page, the people, posts, events and research.
 - Update **Site settings**: name, tagline, email and social links.
-- Replace `public/logo.svg` and `public/favicon.svg` with the real logo.
-- Brand colours are at the top of `src/styles/global.css` (`--color-brand-*` and `--color-accent-*`).
+- The logo is `public/logo.png`; the browser-tab icon is `public/favicon.svg`.
+- Brand colours are at the top of `src/styles/global.css` (`--color-brand-*`, `--color-accent-*`, `--color-paper*`).
+- The font is Barlow, installed from npm and served with the site. Change it with `--font-sans` in the same file.
 
 ---
 
@@ -178,15 +182,17 @@ public/
   admin/index.html             Loads Sveltia CMS
   admin/config.yml             Admin panel forms: one entry per module
   uploads/                     Images and files uploaded in the admin panel
-  CNAME, robots.txt, logo.svg, favicon.svg
+    people/                    Profile photos for the People pages
+    news/                      Photos for News items
+  CNAME, robots.txt, logo.png, favicon.svg
 src/
   content.config.ts            Fields of every module (checked at build time)
-  content/                     pages/ people/ blog/ events/ research/ (Markdown)
+  content/                     pages/ people/ news/ blog/ events/ research/ (Markdown)
   data/settings.json           Site settings
   lib/                         Shared helpers: settings, dates, content queries, nav, choice lists
   components/  layouts/        UI building blocks
   pages/                       One file per route
-  styles/global.css            Tailwind CSS and brand colours
+  styles/global.css            Tailwind CSS, brand colours and fonts
 ```
 
 ### Adding or changing a field

@@ -4,9 +4,7 @@ kind: publication
 status: completed
 year: 2025
 authors_text: Lee, S., Doe, J., & Collaborator, A.
-members:
-  - sam-lee
-  - jane-doe
+members: []
 venue: Journal of Examples, 12(3), 45–67
 url: ''
 pdf: ''

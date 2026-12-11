@@ -10,6 +10,12 @@ export async function getPosts(type?: CollectionEntry<'blog'>['data']['type']) {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** News, newest first. */
+export async function getNews() {
+  const items = await getCollection('news', isPublished);
+  return items.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
 /** Events split into upcoming (soonest first) and past (most recent first), as of build time. */
 export async function getEvents() {
   const now = Date.now();

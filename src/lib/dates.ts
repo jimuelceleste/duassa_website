@@ -12,6 +12,11 @@ export function formatDate(date: Date): string {
   });
 }
 
+/** Format a calendar date as month and year only, e.g. "August 2026". */
+export function formatMonth(date: Date): string {
+  return date.toLocaleDateString(LOCALE, { timeZone: 'UTC', year: 'numeric', month: 'long' });
+}
+
 const dayFormat: Intl.DateTimeFormatOptions = {
   weekday: 'short',
   year: 'numeric',

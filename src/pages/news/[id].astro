@@ -1,0 +1,77 @@
+---
+import { withBase } from '../../lib/url';
+import { getEntries, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, formatMonth } from '../../lib/dates';
+import { getNews } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getNews();
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: CollectionEntry<'news'>;
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const { title, date, month_only, summary, image, image_alt, awards } = item.data;
+const people = await getEntries(item.data.people);
+---
+
+<BaseLayout title={title} description={summary} image={image}>
+  <article class="container-page mt-10">
+    <div class="mx-auto max-w-3xl">
+      <a href={withBase('/news/')} class="link-quiet">← All news</a>
+      <p class="mt-8 text-sm text-slate-500">
+        <time datetime={date.toISOString()}>{month_only ? formatMonth(date) : formatDate(date)}</time>
+      </p>
+      <h1 class="mt-3 text-4xl leading-tight font-bold tracking-tight text-brand-900 md:text-5xl">{title}</h1>
+
+      <div class="mt-8 grid gap-8 sm:grid-cols-[10rem_1fr]">
+        {image && <img src={withBase(image)} alt={image_alt ?? ''} class="h-40 w-40 rounded-full border border-rule object-cover" />}
+        <div class:list={['min-w-0', !image && 'sm:col-span-2']}>
+          <div class="prose-site">
+            <Content />
+          </div>
+
+          {
+            awards.length > 0 && (
+              <section class="mt-8">
+                <h2 class="eyebrow">{awards.length > 1 ? 'Awards' : 'Award'}</h2>
+                <ul class="mt-2 divide-y divide-rule border-y border-rule">
+                  {awards.map((award) => (
+                    <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
+                      <span class="font-medium text-brand-900">{award.name}</span>
+                      {award.url && (
+                        <a href={award.url} rel="noopener" class="link-quiet">
+                          Learn more →
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          {
+            people.length > 0 && (
+              <p class="mt-6 text-sm text-slate-500">
+                {people.map((person, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={withBase(`/people/${person.id}/`)} class="font-medium text-brand-900 hover:underline">
+                      {person.data.name}'s profile →
+                    </a>
+                  </>
+                ))}
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

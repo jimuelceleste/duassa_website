@@ -10,18 +10,19 @@ const { post } = Astro.props;
 const { title, date, summary, cover, cover_alt, type, pinned } = post.data;
 ---
 
-<article class="card relative flex flex-col overflow-hidden">
-  {cover && <img src={withBase(cover)} alt={cover_alt ?? ''} loading="lazy" class="aspect-[16/9] w-full object-cover" />}
-  <div class="flex flex-1 flex-col p-5">
-    <p class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-      {type === 'announcement' && <span class="rounded-full bg-accent-400/30 px-2 py-0.5 font-semibold text-brand-900">Announcement</span>}
-      {pinned && <span class="rounded-full bg-brand-100 px-2 py-0.5 font-semibold text-brand-800">Pinned</span>}
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>
-    </p>
-    <h3 class="mt-2 text-lg font-semibold text-brand-900">
-      <a href={withBase(`/blog/${post.id}/`)} class="after:absolute after:inset-0 hover:underline">{title}</a>
-    </h3>
-    {summary && <p class="mt-2 line-clamp-3 text-sm text-slate-600">{summary}</p>}
+<article class="entry">
+  <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 md:flex-col md:items-start md:pt-1.5">
+    {type === 'announcement' && <span class="eyebrow">Announcement</span>}
+    {pinned && <span class="eyebrow">Pinned</span>}
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  </p>
+  <div class="flex gap-6">
+    <div class="min-w-0 flex-1">
+      <h3 class="entry-title">
+        <a href={withBase(`/blog/${post.id}/`)} class="entry-link">{title}</a>
+      </h3>
+      {summary && <p class="mt-1 line-clamp-3 leading-relaxed text-slate-500">{summary}</p>}
+    </div>
+    {cover && <img src={withBase(cover)} alt={cover_alt ?? ''} loading="lazy" class="hidden aspect-[4/3] w-40 shrink-0 rounded-sm object-cover sm:block" />}
   </div>
 </article>
-

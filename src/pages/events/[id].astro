@@ -20,28 +20,28 @@ const isPast = (end ?? start).valueOf() < Date.now();
 ---
 
 <BaseLayout title={title} description={summary} image={poster}>
-  <article class="container-page mt-12">
-    <a href={withBase('/events/')} class="text-sm font-semibold text-brand-600 hover:underline">← All events</a>
+  <article class="container-page mt-10">
+    <a href={withBase('/events/')} class="link-quiet">← All events</a>
     <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_20rem]">
       <div>
         {isPast && <p class="eyebrow text-slate-500">Past event</p>}
-        <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">{title}</h1>
-        {summary && <p class="mt-4 text-lg text-slate-600">{summary}</p>}
-        {poster && <img src={withBase(poster)} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+        <h1 class="mt-2 font-bold text-4xl leading-tight tracking-tight text-brand-900 md:text-5xl">{title}</h1>
+        {summary && <p class="mt-4 text-lg text-slate-500">{summary}</p>}
+        {poster && <img src={withBase(poster)} alt="" class="mt-8 w-full rounded-sm object-cover" />}
         <div class="prose-site mt-8">
           <Content />
         </div>
       </div>
-      <aside class="h-fit rounded-xl border border-slate-200 bg-brand-50 p-6 lg:sticky lg:top-24">
+      <aside class="h-fit rounded-sm border border-rule bg-paper-dark p-6 lg:sticky lg:top-24">
         <dl class="space-y-4 text-sm">
           <div>
-            <dt class="font-semibold text-brand-900">When</dt>
+            <dt class="eyebrow">When</dt>
             <dd class="text-slate-700"><time datetime={start.toISOString()}>{formatEventRange(start, end)}</time></dd>
           </div>
           {
             location && (
               <div>
-                <dt class="font-semibold text-brand-900">Where</dt>
+                <dt class="eyebrow">Where</dt>
                 <dd class="text-slate-700">{location}</dd>
               </div>
             )
@@ -49,7 +49,7 @@ const isPast = (end ?? start).valueOf() < Date.now();
           {
             online_url && !isPast && (
               <div>
-                <dt class="font-semibold text-brand-900">Online</dt>
+                <dt class="eyebrow">Online</dt>
                 <dd><a href={online_url} rel="noopener" class="break-all text-brand-600 hover:underline">Join online</a></dd>
               </div>
             )

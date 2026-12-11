@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/url';
 import { getEntries, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { RESEARCH_KINDS, RESEARCH_STATUSES } from '../../lib/constants';
@@ -21,7 +22,7 @@ const meta = [RESEARCH_KINDS[kind], status && RESEARCH_STATUSES[status], year].f
 const doiUrl = doi ? (doi.startsWith('http') ? doi : `https://doi.org/${doi}`) : undefined;
 const links = [
   url && { href: url, label: 'Read more' },
-  pdf && { href: pdf, label: 'PDF' },
+  pdf && { href: withBase(pdf), label: 'PDF' },
   doiUrl && { href: doiUrl, label: 'DOI' },
 ].filter((l): l is { href: string; label: string } => Boolean(l));
 ---
@@ -29,7 +30,7 @@ const links = [
 <BaseLayout title={title} description={summary} image={image}>
   <article class="container-page mt-12">
     <div class="mx-auto max-w-3xl">
-      <a href="/research/" class="text-sm font-semibold text-brand-600 hover:underline">← All research</a>
+      <a href={withBase('/research/')} class="text-sm font-semibold text-brand-600 hover:underline">← All research</a>
       <p class="eyebrow mt-6">{meta}</p>
       <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">{title}</h1>
       {authors_text && <p class="mt-3 text-slate-700">{authors_text}</p>}
@@ -41,7 +42,7 @@ const links = [
           </ul>
         )
       }
-      {image && <img src={image} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+      {image && <img src={withBase(image)} alt="" class="mt-8 w-full rounded-xl object-cover" />}
       {summary && <p class="mt-8 text-lg text-slate-700">{summary}</p>}
       <div class="prose-site mt-6">
         <Content />
@@ -52,7 +53,7 @@ const links = [
             <h2 class="text-lg font-semibold text-brand-900">Members involved</h2>
             <ul class="mt-3 flex flex-wrap gap-2">
               {members.map((m) => (
-                <li><a href={`/people/${m.id}/`} class="btn-secondary">{m.data.name}</a></li>
+                <li><a href={withBase(`/people/${m.id}/`)} class="btn-secondary">{m.data.name}</a></li>
               ))}
             </ul>
           </section>

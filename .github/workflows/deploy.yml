@@ -33,6 +33,21 @@ jobs:
 
       - run: npm ci
 
+      # Build for the address GitHub Pages serves the site at: https://<user>.github.io/<repo>/ until
+      # the custom domain is connected in Settings → Pages, then https://duassa.org/. Links, images,
+      # the sitemap and the RSS feed all follow it (see astro.config.mjs).
+      - name: Get the site address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/${{ github.repository }}/pages" --jq .html_url) || url=""
+          if [ -n "$url" ]; then
+            echo "Building for $url"
+          else
+            echo "::warning::Could not read the GitHub Pages address (is Pages turned on in Settings → Pages?). Building for https://duassa.org/."
+          fi
+          echo "SITE_URL=$url" >> "$GITHUB_ENV"
+
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v5

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import type { Page } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import PageHeader from './PageHeader.astro';
@@ -13,8 +14,8 @@ interface Props {
 const { title, intro, page } = Astro.props;
 const path = Astro.url.pathname;
 const tabs = [
-  { href: '/blog/', label: 'All posts' },
-  { href: '/announcements/', label: 'Announcements' },
+  { href: withBase('/blog/'), label: 'All posts' },
+  { href: withBase('/announcements/'), label: 'Announcements' },
 ];
 ---
 

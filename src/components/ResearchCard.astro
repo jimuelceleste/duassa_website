@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
 import { RESEARCH_KINDS, RESEARCH_STATUSES } from '../lib/constants';
 
@@ -13,7 +14,7 @@ const meta = [RESEARCH_KINDS[kind], status && RESEARCH_STATUSES[status], year].f
 <article class="card relative p-5">
   <p class="eyebrow">{meta}</p>
   <h3 class="mt-1 text-lg font-semibold text-brand-900">
-    <a href={`/research/${item.id}/`} class="after:absolute after:inset-0 hover:underline">{title}</a>
+    <a href={withBase(`/research/${item.id}/`)} class="after:absolute after:inset-0 hover:underline">{title}</a>
   </h3>
   {authors_text && <p class="mt-1 text-sm text-slate-600">{authors_text}</p>}
   {venue && <p class="text-sm text-slate-500 italic">{venue}</p>}

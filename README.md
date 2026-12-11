@@ -153,8 +153,22 @@ npm run check     # type-check
 
 Site search only works after `npm run build` (use `npm run preview` to try it).
 
-To try the admin panel locally, run `npm run dev`, open `http://localhost:4321/admin/` in Chrome or Edge, and
-choose **Work with Local Repository**. Then select this folder. Edits go straight to your files.
+To try the admin panel locally, run `npm run dev`, open `http://localhost:4321/admin/index.html` in Chrome or
+Edge, and choose **Work with Local Repository**. Then select this folder. Edits go straight to your files.
+
+See `deployment.md` for the full local testing checklist.
+
+### Site address and links
+
+Until duassa.org is connected, GitHub Pages serves the site from a sub-folder:
+`https://jimuelceleste.github.io/duassa_website/`. The deploy workflow asks GitHub for the current address and
+passes it to the build as `SITE_URL`. `astro.config.mjs` turns that address into Astro's `site` and `base`, so
+the same code works with or without the sub-folder. Locally, `SITE_URL` defaults to `https://duassa.org/`.
+
+For this to work, **write every internal link or image path through `withBase()`** from `src/lib/url.ts`, for
+example `href={withBase('/events/')}` or `src={withBase(photo)}`, never as a bare `href="/events/"`. Links and
+images written in Markdown content (`[Contact us](/contact/)`, `/uploads/…`) are prefixed automatically by
+`src/lib/markdown-base.mjs`.
 
 ### Project layout
 

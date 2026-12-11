@@ -30,15 +30,15 @@ const links = [
 
 <BaseLayout title={name} description={role ? `${name}, ${role}` : name} image={photo}>
   <div class="container-page mt-12">
-    <a href={withBase('/people/')} class="text-sm font-semibold text-brand-600 hover:underline">← All people</a>
+    <a href={withBase('/people/')} class="link-quiet">← All people</a>
     <div class="mt-6 grid gap-10 md:grid-cols-[16rem_1fr]">
       <div>
-        {photo && <img src={withBase(photo)} alt={name} class="aspect-square w-64 rounded-xl object-cover" />}
+        {photo && <img src={withBase(photo)} alt={name} class="aspect-square w-64 rounded-sm object-cover" />}
       </div>
       <div>
         <p class="eyebrow">{PEOPLE_GROUPS[group]}</p>
-        <h1 class="mt-1 text-3xl font-bold text-brand-900">{name}</h1>
-        {role && <p class="mt-1 text-lg text-slate-600">{role}</p>}
+        <h1 class="mt-2 font-serif text-4xl text-brand-900">{name}</h1>
+        {role && <p class="mt-2 text-lg text-slate-500">{role}</p>}
         {
           links.length > 0 && (
             <ul class="mt-4 flex flex-wrap gap-3 text-sm">
@@ -54,17 +54,17 @@ const links = [
 
     {
       research.length > 0 && (
-        <section class="mt-16">
-          <h2 class="text-2xl font-bold text-brand-900">Research</h2>
-          <div class="mt-6 grid gap-6 md:grid-cols-2">{research.map((item) => <ResearchCard item={item} />)}</div>
+        <section class="mt-20">
+          <div class="section-head"><h2 class="section-title">Research</h2></div>
+          <div>{research.map((item) => <ResearchCard item={item} />)}</div>
         </section>
       )
     }
     {
       posts.length > 0 && (
-        <section class="mt-16">
-          <h2 class="text-2xl font-bold text-brand-900">Posts</h2>
-          <div class="mt-6 grid gap-6 md:grid-cols-3">{posts.map((post) => <PostCard post={post} />)}</div>
+        <section class="mt-20">
+          <div class="section-head"><h2 class="section-title">Posts</h2></div>
+          <div>{posts.map((post) => <PostCard post={post} />)}</div>
         </section>
       )
     }

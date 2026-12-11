@@ -134,8 +134,9 @@ public: it only allows sending messages to your inbox.
 
 - Replace the sample content: the About page, the people, posts, events and research.
 - Update **Site settings**: name, tagline, email and social links.
-- Replace `public/logo.svg` and `public/favicon.svg` with the real logo.
-- Brand colours are at the top of `src/styles/global.css` (`--color-brand-*` and `--color-accent-*`).
+- The logo is `public/logo.png`; the browser-tab icon is `public/favicon.svg`.
+- Brand colours are at the top of `src/styles/global.css` (`--color-brand-*`, `--color-accent-*`, `--color-paper*`).
+- Fonts are Libre Caslon Text (headings) and Libre Franklin (text), installed from npm and served with the site. Change them with `--font-serif` and `--font-sans` in the same file.
 
 ---
 
@@ -186,7 +187,7 @@ src/
   lib/                         Shared helpers: settings, dates, content queries, nav, choice lists
   components/  layouts/        UI building blocks
   pages/                       One file per route
-  styles/global.css            Tailwind CSS and brand colours
+  styles/global.css            Tailwind CSS, brand colours and fonts
 ```
 
 ### Adding or changing a field

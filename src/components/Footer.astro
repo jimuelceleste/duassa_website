@@ -6,33 +6,33 @@ import { NAV } from '../lib/nav';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-20 border-t border-slate-200 bg-brand-900 text-brand-100">
+<footer class="mt-24 border-t border-rule bg-paper-dark text-slate-500">
   <div class="container-page grid gap-8 py-12 md:grid-cols-3">
     <div>
-      <p class="text-lg font-bold text-white">{settings.full_name}</p>
+      <p class="font-serif text-lg font-bold text-brand-900">{settings.full_name}</p>
       {settings.tagline && <p class="mt-2 text-sm">{settings.tagline}</p>}
     </div>
     <nav aria-label="Footer">
       <ul class="grid grid-cols-2 gap-2 text-sm">
-        {NAV.map((item) => <li><a href={item.href} class="hover:text-white hover:underline">{item.label}</a></li>)}
-        <li><a href={withBase('/rss.xml')} class="hover:text-white hover:underline">RSS feed</a></li>
+        {NAV.map((item) => <li><a href={item.href} class="hover:text-brand-900">{item.label}</a></li>)}
+        <li><a href={withBase('/rss.xml')} class="hover:text-brand-900">RSS feed</a></li>
       </ul>
     </nav>
     <div class="text-sm">
-      {settings.email && <p><a href={`mailto:${settings.email}`} class="hover:text-white hover:underline">{settings.email}</a></p>}
+      {settings.email && <p><a href={`mailto:${settings.email}`} class="hover:text-brand-900">{settings.email}</a></p>}
       {settings.address && <p class="mt-2 whitespace-pre-line">{settings.address}</p>}
       {
         settings.social_links.length > 0 && (
           <ul class="mt-4 flex flex-wrap gap-3">
             {settings.social_links.map((link) => (
-              <li><a href={link.url} rel="noopener" class="hover:text-white hover:underline">{link.label}</a></li>
+              <li><a href={link.url} rel="noopener" class="hover:text-brand-900">{link.label}</a></li>
             ))}
           </ul>
         )
       }
     </div>
   </div>
-  <div class="border-t border-brand-800">
-    <p class="container-page py-4 text-xs text-brand-200">© {year} {settings.full_name}. All rights reserved.</p>
+  <div class="border-t border-rule">
+    <p class="container-page py-4 text-xs text-slate-500">© {year} {settings.full_name}. All rights reserved.</p>
   </div>
 </footer>

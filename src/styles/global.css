@@ -2,23 +2,44 @@
 @plugin '@tailwindcss/typography';
 
 /*
- * Brand colours. Change these to restyle the whole site.
- * Each colour is used as e.g. bg-brand-700, text-accent-500.
+ * Brand colours and fonts. Change these to restyle the whole site.
+ * Each colour is used as e.g. bg-brand-900, text-accent-400, border-rule.
+ *
+ * brand:  the dark green from the logo, with lighter shades for links and hovers.
+ * accent: the gold from the logo. Use sparingly (thin lines, small markers).
+ * paper:  the warm off-white page background; paper-dark for the footer and panels.
+ * rule:   hairlines between sections and list rows.
+ * slate:  Tailwind's default slate greys, replaced with warm greys that suit the paper.
  */
 @theme {
-  --color-brand-50: #eef4fb;
-  --color-brand-100: #d6e4f5;
-  --color-brand-200: #adc8ea;
-  --color-brand-500: #2f6db5;
-  --color-brand-600: #22579a;
-  --color-brand-700: #1b467d;
-  --color-brand-800: #163862;
-  --color-brand-900: #0f2744;
+  --color-brand-50: #f1f5f2;
+  --color-brand-100: #dce7df;
+  --color-brand-200: #b9cfbf;
+  --color-brand-500: #2e6b42;
+  --color-brand-600: #1d5c32;
+  --color-brand-700: #0b4a22;
+  --color-brand-800: #053d18;
+  --color-brand-900: #00320f;
 
-  --color-accent-400: #f2c14e;
-  --color-accent-500: #e0a91f;
+  --color-accent-400: #ffc20f;
+  --color-accent-500: #e5aa00;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-paper: #fbfaf7;
+  --color-paper-dark: #f3f1ec;
+  --color-rule: #e3e0d8;
+
+  --color-slate-100: #f3f1ec;
+  --color-slate-200: #e3e0d8;
+  --color-slate-300: #cfcbc0;
+  --color-slate-400: #a19e96;
+  --color-slate-500: #6b706b;
+  --color-slate-600: #4d524d;
+  --color-slate-700: #3a3f3a;
+  --color-slate-800: #2f3530;
+  --color-slate-900: #1c211d;
+
+  --font-sans: 'Libre Franklin Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
 }
 
 @layer base {
@@ -26,10 +47,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-slate-800 antialiased;
+    @apply bg-paper text-slate-800 antialiased;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    @apply outline-2 outline-offset-2 outline-brand-600;
   }
 }
 
@@ -38,20 +59,69 @@
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
 @utility btn {
-  @apply inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors;
+  @apply inline-flex items-center gap-2 rounded-sm px-5 py-2.5 text-sm font-semibold transition-colors;
 }
 @utility btn-primary {
-  @apply btn bg-brand-700 text-white hover:bg-brand-800;
+  @apply btn bg-brand-900 text-white hover:bg-brand-700;
 }
 @utility btn-secondary {
-  @apply btn border border-brand-200 bg-white text-brand-700 hover:bg-brand-50;
+  @apply btn border border-slate-300 text-brand-900 hover:border-brand-900;
 }
-@utility card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md;
+/* A plain text link with an arrow, e.g. "All posts →". */
+@utility link-quiet {
+  @apply text-sm font-medium text-slate-500 hover:text-brand-900;
 }
+/* Small spaced capitals for categories, dates and labels. */
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-wider text-brand-600 uppercase;
+  @apply text-[0.7rem] font-semibold tracking-[0.14em] text-brand-600 uppercase;
+}
+/* Section heading row: serif title on the left, link on the right, fine green rule beneath. */
+@utility section-head {
+  @apply flex items-end justify-between gap-4 border-b border-brand-900 pb-3;
+}
+@utility section-title {
+  @apply font-serif text-2xl text-brand-900 md:text-[1.75rem];
+}
+/* One row in a list of posts, events or research: label column on the left, content on the right. */
+@utility entry {
+  @apply relative grid gap-x-10 gap-y-2 border-b border-rule py-7 md:grid-cols-[13rem_1fr];
+}
+@utility entry-title {
+  @apply font-serif text-xl leading-snug text-brand-900;
+}
+/* Title link that covers the whole row; gold underline on hover. */
+@utility entry-link {
+  @apply decoration-accent-400 decoration-2 underline-offset-4 after:absolute after:inset-0 hover:underline;
 }
 @utility prose-site {
-  @apply prose prose-slate max-w-none prose-headings:text-brand-900 prose-a:text-brand-600 prose-img:rounded-lg;
+  --tw-prose-body: var(--color-slate-800);
+  --tw-prose-headings: var(--color-brand-900);
+  --tw-prose-links: var(--color-brand-600);
+  --tw-prose-bold: var(--color-slate-900);
+  --tw-prose-counters: var(--color-slate-500);
+  --tw-prose-bullets: var(--color-slate-300);
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-quotes: var(--color-brand-900);
+  --tw-prose-quote-borders: var(--color-accent-400);
+  --tw-prose-captions: var(--color-slate-500);
+  --tw-prose-code: var(--color-slate-900);
+  --tw-prose-th-borders: var(--color-slate-300);
+  --tw-prose-td-borders: var(--color-rule);
+  @apply prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:decoration-brand-200 prose-a:underline-offset-3 hover:prose-a:decoration-brand-600 prose-blockquote:font-serif prose-blockquote:font-normal prose-blockquote:border-l-2 prose-img:rounded-sm;
+}
+
+/* Site search (Pagefind) in the site's colours and fonts. */
+#search {
+  --pagefind-ui-primary: var(--color-brand-900);
+  --pagefind-ui-text: var(--color-slate-800);
+  --pagefind-ui-background: #fff;
+  --pagefind-ui-border: var(--color-slate-300);
+  --pagefind-ui-tag: var(--color-paper-dark);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 2px;
+  --pagefind-ui-font: var(--font-sans);
+}
+#search mark {
+  background: #ffeaa6;
+  color: inherit;
 }

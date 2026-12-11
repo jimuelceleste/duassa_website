@@ -10,17 +10,17 @@ const { upcoming, past } = await getEvents();
 
 <BaseLayout title="Events" description="Upcoming and past events." searchable={false}>
   <PageHeader title="Events" intro="Join us at our upcoming events, or catch up on what we've done." />
-  <div class="container-page mt-12 space-y-16">
+  <div class="container-page mt-14 space-y-20">
     <section aria-labelledby="upcoming">
-      <h2 id="upcoming" class="text-2xl font-bold text-brand-900">Upcoming</h2>
-      <div class="mt-6 grid gap-6 md:grid-cols-2">{upcoming.map((event) => <EventCard event={event} />)}</div>
+      <div class="section-head"><h2 id="upcoming" class="section-title">Upcoming</h2></div>
+      <div>{upcoming.map((event) => <EventCard event={event} />)}</div>
       {upcoming.length === 0 && <EmptyState message="No upcoming events right now. Check back soon!" />}
     </section>
     {
       past.length > 0 && (
         <section aria-labelledby="past">
-          <h2 id="past" class="text-2xl font-bold text-brand-900">Past events</h2>
-          <div class="mt-6 grid gap-6 md:grid-cols-2">{past.map((event) => <EventCard event={event} />)}</div>
+          <div class="section-head"><h2 id="past" class="section-title">Past events</h2></div>
+          <div>{past.map((event) => <EventCard event={event} />)}</div>
         </section>
       )
     }

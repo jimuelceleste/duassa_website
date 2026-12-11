@@ -11,12 +11,14 @@ const { title, kind, status, year, authors_text, venue, summary } = item.data;
 const meta = [RESEARCH_KINDS[kind], status && RESEARCH_STATUSES[status], year].filter(Boolean).join(' · ');
 ---
 
-<article class="card relative p-5">
-  <p class="eyebrow">{meta}</p>
-  <h3 class="mt-1 text-lg font-semibold text-brand-900">
-    <a href={withBase(`/research/${item.id}/`)} class="after:absolute after:inset-0 hover:underline">{title}</a>
-  </h3>
-  {authors_text && <p class="mt-1 text-sm text-slate-600">{authors_text}</p>}
-  {venue && <p class="text-sm text-slate-500 italic">{venue}</p>}
-  {summary && <p class="mt-2 line-clamp-3 text-sm text-slate-600">{summary}</p>}
+<article class="entry">
+  <p class="eyebrow leading-relaxed md:pt-1">{meta}</p>
+  <div class="min-w-0">
+    <h3 class="entry-title">
+      <a href={withBase(`/research/${item.id}/`)} class="entry-link">{title}</a>
+    </h3>
+    {authors_text && <p class="mt-1 text-sm text-slate-600">{authors_text}</p>}
+    {venue && <p class="text-sm text-slate-500 italic">{venue}</p>}
+    {summary && <p class="mt-2 line-clamp-3 leading-relaxed text-slate-500">{summary}</p>}
+  </div>
 </article>

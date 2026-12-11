@@ -18,8 +18,7 @@ const featuredResearch = (await getResearch()).filter((r) => r.data.featured).sl
 <BaseLayout searchable={false}>
   <section class="border-b border-rule">
     <div class="container-page py-12 md:py-16">
-      <p class="text-sm font-medium tracking-[0.18em] text-slate-500 uppercase">{settings.site_name}</p>
-      <h1 class="mt-3 max-w-3xl font-bold text-4xl leading-[1.1] tracking-tight text-brand-900 md:text-[3.4rem]">{settings.tagline || settings.full_name}</h1>
+      <h1 class="max-w-3xl font-bold text-4xl leading-[1.1] tracking-tight text-brand-900 md:text-[3.4rem]">{settings.tagline || settings.full_name}</h1>
       {settings.home_intro && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-500">{settings.home_intro}</p>}
       <div class="mt-7 flex flex-wrap items-center gap-6">
         <a href={withBase('/about/')} class="btn-primary">About us</a>

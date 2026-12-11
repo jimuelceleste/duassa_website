@@ -88,7 +88,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /blog/{{slug}}/
-    summary: '{{title}} — {{date}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Title, widget: string }
@@ -126,7 +126,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /blog/{{slug}}/
-    summary: '{{title}} — {{date}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Title, widget: string }
@@ -164,7 +164,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /events/{{slug}}/
-    summary: '{{title}} — {{start | date("YYYY-MM-DD")}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{start | date("YYYY-MM-DD")}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [start, title]
     fields:
       - { name: title, label: Title, widget: string }
@@ -187,7 +187,7 @@ collections:
     slug: '{{slug}}'
     identifier_field: name
     preview_path: /people/{{slug}}/
-    summary: '{{name}} — {{role}}'
+    summary: '{{name}} · {{role}}'
     sortable_fields: [name, group, order]
     view_groups:
       - { label: Group, field: group }
@@ -218,7 +218,7 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: /research/{{slug}}/
-    summary: '{{title}} — {{kind}}{{draft | ternary(" (draft)", "")}}'
+    summary: '{{title}} · {{kind}}{{draft | ternary(" (draft)", "")}}'
     sortable_fields: [title, year]
     view_groups:
       - { label: Type, field: kind }

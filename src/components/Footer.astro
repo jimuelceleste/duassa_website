@@ -1,5 +1,4 @@
 ---
-import { withBase } from '../lib/url';
 import { settings } from '../lib/settings';
 import { NAV } from '../lib/nav';
 
@@ -14,7 +13,6 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       <ul class="grid grid-cols-2 gap-2 text-sm">
         {NAV.map((item) => <li><a href={item.href} class="hover:text-brand-900">{item.label}</a></li>)}
-        <li><a href={withBase('/rss.xml')} class="hover:text-brand-900">RSS feed</a></li>
       </ul>
     </nav>
     <div class="text-sm">

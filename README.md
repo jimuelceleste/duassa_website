@@ -136,7 +136,8 @@ public: it only allows sending messages to your inbox.
 
 - Replace the sample content: the About page, the people, posts, events and research.
 - Update **Site settings**: name, tagline, email and social links.
-- The logo is `public/logo.png`; the browser-tab icon is `public/favicon.svg`.
+- The logo is `public/logo.png` (transparent background); the browser-tab icon is `public/favicon.ico`, made from the same logo.
+  If you replace the logo, regenerate the icon too.
 - Brand colours are at the top of `src/styles/global.css` (`--color-brand-*`, `--color-accent-*`, `--color-paper*`).
 - The font is Barlow, installed from npm and served with the site. Change it with `--font-sans` in the same file.
 
@@ -183,7 +184,7 @@ public/
   uploads/                     Images and files uploaded in the admin panel
     people/                    Profile photos for the People pages
     news/                      Photos for News items
-  CNAME, robots.txt, logo.png, favicon.svg
+  CNAME, robots.txt, logo.png, favicon.ico
 src/
   content.config.ts            Fields of every module (checked at build time)
   content/                     pages/ people/ news/ blog/ events/ research/ (Markdown)

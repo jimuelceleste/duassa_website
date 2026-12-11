@@ -110,7 +110,7 @@ const research = defineCollection({
   schema: z.object({
     title: z.string(),
     kind: z.enum(keysOf(RESEARCH_KINDS)).default('project'),
-    status: z.enum(keysOf(RESEARCH_STATUSES)).nullish().transform((v) => v ?? undefined),
+    status: z.preprocess((v) => v || undefined, z.enum(keysOf(RESEARCH_STATUSES)).optional()),
     year: z.number().int().nullish().transform((v) => v ?? undefined),
     /** Free-text author list, for publications with authors outside the organization. */
     authors_text: optionalText,

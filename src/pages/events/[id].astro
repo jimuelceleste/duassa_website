@@ -1,0 +1,61 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatEventRange } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events', ({ data }) => import.meta.env.DEV || !data.draft);
+  return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+interface Props {
+  event: CollectionEntry<'events'>;
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+const { title, start, end, location, online_url, registration_url, poster, summary } = event.data;
+const isPast = (end ?? start).valueOf() < Date.now();
+---
+
+<BaseLayout title={title} description={summary} image={poster}>
+  <article class="container-page mt-12">
+    <a href="/events/" class="text-sm font-semibold text-brand-600 hover:underline">← All events</a>
+    <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_20rem]">
+      <div>
+        {isPast && <p class="eyebrow text-slate-500">Past event</p>}
+        <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">{title}</h1>
+        {summary && <p class="mt-4 text-lg text-slate-600">{summary}</p>}
+        {poster && <img src={poster} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+        <div class="prose-site mt-8">
+          <Content />
+        </div>
+      </div>
+      <aside class="h-fit rounded-xl border border-slate-200 bg-brand-50 p-6 lg:sticky lg:top-24">
+        <dl class="space-y-4 text-sm">
+          <div>
+            <dt class="font-semibold text-brand-900">When</dt>
+            <dd class="text-slate-700"><time datetime={start.toISOString()}>{formatEventRange(start, end)}</time></dd>
+          </div>
+          {
+            location && (
+              <div>
+                <dt class="font-semibold text-brand-900">Where</dt>
+                <dd class="text-slate-700">{location}</dd>
+              </div>
+            )
+          }
+          {
+            online_url && !isPast && (
+              <div>
+                <dt class="font-semibold text-brand-900">Online</dt>
+                <dd><a href={online_url} rel="noopener" class="break-all text-brand-600 hover:underline">Join online</a></dd>
+              </div>
+            )
+          }
+        </dl>
+        {registration_url && !isPast && <a href={registration_url} rel="noopener" class="btn-primary mt-6 w-full justify-center">Register</a>}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

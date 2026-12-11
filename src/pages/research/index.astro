@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getResearch } from '../../lib/content';
+
+const items = await getResearch();
+const projects = items.filter((i) => i.data.kind === 'project');
+const publications = items.filter((i) => i.data.kind === 'publication');
+---
+
+<BaseLayout title="Research" description="Research projects and publications by our members." searchable={false}>
+  <PageHeader title="Research" intro="Projects and publications by our members." />
+  <div class="container-page mt-12 space-y-16">
+    {
+      projects.length > 0 && (
+        <section aria-labelledby="projects">
+          <h2 id="projects" class="text-2xl font-bold text-brand-900">Projects</h2>
+          <div class="mt-6 grid gap-6 md:grid-cols-2">{projects.map((item) => <ResearchCard item={item} />)}</div>
+        </section>
+      )
+    }
+    {
+      publications.length > 0 && (
+        <section aria-labelledby="publications">
+          <h2 id="publications" class="text-2xl font-bold text-brand-900">Publications</h2>
+          <div class="mt-6 grid gap-6 md:grid-cols-2">{publications.map((item) => <ResearchCard item={item} />)}</div>
+        </section>
+      )
+    }
+    {items.length === 0 && <EmptyState message="No research listed yet." />}
+  </div>
+</BaseLayout>

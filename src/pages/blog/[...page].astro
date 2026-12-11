@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostListing from '../../components/PostListing.astro';
+import { getPosts } from '../../lib/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getPosts(), { pageSize: 12 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<CollectionEntry<'blog'>>;
+}
+const { page } = Astro.props;
+---
+
+<BaseLayout title="Blog" description="News, stories and announcements." searchable={false}>
+  <PostListing title="Blog" intro="News, stories and announcements from our community." page={page} />
+</BaseLayout>

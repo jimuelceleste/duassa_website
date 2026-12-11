@@ -108,6 +108,31 @@ npm run preview
 Open **http://localhost:4321** and stop with `Ctrl+C`. (If it starts in the background, stop it with
 `npx astro preview stop`.)
 
+### 4.4 Test the GitHub Pages sub-folder address
+
+Until duassa.org is connected, GitHub Pages serves the site at
+`https://jimuelceleste.github.io/duassa_website/`, so every link, image and stylesheet needs the
+`/duassa_website/` prefix. The deploy workflow handles this by setting `SITE_URL`. To build and preview exactly
+that version locally, set `SITE_URL` for both commands:
+
+```bash
+SITE_URL=https://jimuelceleste.github.io/duassa_website/ npm run build
+```
+
+```bash
+SITE_URL=https://jimuelceleste.github.io/duassa_website/ npm run preview
+```
+
+Open **http://localhost:4321/duassa_website/**. The page should be fully styled, and every link should stay
+under `/duassa_website/`. To find links that are missing the prefix (this should print nothing):
+
+```bash
+grep -rhoE '(href|src|action)="/[^"]*"' dist --include=*.html | grep -v '="/duassa_website' | sort -u
+```
+
+(On Windows PowerShell, set the variable first with `$env:SITE_URL="https://jimuelceleste.github.io/duassa_website/"`,
+then run `npm run build` and `npm run preview`; clear it afterwards with `Remove-Item Env:SITE_URL`.)
+
 ## 5. Test checklist
 
 Work through this list in the preview (section 4.3) before you push to `main`.
@@ -203,6 +228,8 @@ Uploaded images are saved in `public/uploads/`. Keep them under about 1 MB.
 | `/admin/` shows "Page not found" in dev | Use `/admin/index.html` in dev. |
 | "Work with Local Repository" is missing | Use Chrome or Edge; other browsers do not support local folder access. |
 | A change does not show up | Stop the server, delete the `.astro/` folder and start it again. |
+| The live `github.io` site has no styling, or links go to `jimuelceleste.github.io/about/` | Paths are missing the `/duassa_website/` prefix. Run the check in section 4.4 and wrap the paths it finds in `withBase()` (see README, "Site address and links"). |
+| Deploy fails with `Failed to create deployment (status: 404)` | GitHub Pages is off. Turn it on in **Settings → Pages → Source: GitHub Actions** (the repository must be public on a free plan), then re-run the workflow. |
 
 ## 8. From local to live
 

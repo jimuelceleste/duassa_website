@@ -1,15 +1,16 @@
 ---
+import { withBase } from '../lib/url';
 import { settings } from '../lib/settings';
 import { NAV } from '../lib/nav';
 
 const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(href) || (href === '/blog/' && path.startsWith('/announcements'));
+const isActive = (href: string) => path.startsWith(href) || (href === withBase('/blog/') && path.startsWith(withBase('/announcements/')));
 ---
 
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
   <div class="container-page flex h-16 items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2 text-lg font-bold text-brand-800">
-      <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8" />
+    <a href={withBase('/')} class="flex items-center gap-2 text-lg font-bold text-brand-800">
+      <img src={withBase('/logo.svg')} alt="" width="32" height="32" class="h-8 w-8" />
       <span>{settings.site_name}</span>
     </a>
 
@@ -32,7 +33,7 @@ const isActive = (href: string) => path.startsWith(href) || (href === '/blog/' &
           ))
         }
         <li>
-          <a href="/search/" class="rounded-md p-2 text-slate-600 hover:bg-brand-50 hover:text-brand-700" aria-label="Search">
+          <a href={withBase('/search/')} class="rounded-md p-2 text-slate-600 hover:bg-brand-50 hover:text-brand-700" aria-label="Search">
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
           </a>
         </li>
@@ -46,7 +47,7 @@ const isActive = (href: string) => path.startsWith(href) || (href === '/blog/' &
       <nav aria-label="Mobile" class="absolute right-0 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
         <ul>
           {
-            [...NAV, { href: '/search/', label: 'Search' }].map((item) => (
+            [...NAV, { href: withBase('/search/'), label: 'Search' }].map((item) => (
               <li>
                 <a href={item.href} class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50">
                   {item.label}

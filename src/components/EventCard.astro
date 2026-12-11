@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
 import { eventBadge, formatEventRange } from '../lib/dates';
 
@@ -17,7 +18,7 @@ const badge = eventBadge(start);
   </div>
   <div class="min-w-0">
     <h3 class="text-lg font-semibold text-brand-900">
-      <a href={`/events/${event.id}/`} class="after:absolute after:inset-0 hover:underline">{title}</a>
+      <a href={withBase(`/events/${event.id}/`)} class="after:absolute after:inset-0 hover:underline">{title}</a>
     </h3>
     <p class="mt-1 text-sm text-slate-600"><time datetime={start.toISOString()}>{formatEventRange(start, end)}</time></p>
     {location && <p class="text-sm text-slate-600">{location}</p>}

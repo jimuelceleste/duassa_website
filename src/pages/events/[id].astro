@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/url';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatEventRange } from '../../lib/dates';
@@ -20,13 +21,13 @@ const isPast = (end ?? start).valueOf() < Date.now();
 
 <BaseLayout title={title} description={summary} image={poster}>
   <article class="container-page mt-12">
-    <a href="/events/" class="text-sm font-semibold text-brand-600 hover:underline">← All events</a>
+    <a href={withBase('/events/')} class="text-sm font-semibold text-brand-600 hover:underline">← All events</a>
     <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_20rem]">
       <div>
         {isPast && <p class="eyebrow text-slate-500">Past event</p>}
         <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900 md:text-4xl">{title}</h1>
         {summary && <p class="mt-4 text-lg text-slate-600">{summary}</p>}
-        {poster && <img src={poster} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+        {poster && <img src={withBase(poster)} alt="" class="mt-8 w-full rounded-xl object-cover" />}
         <div class="prose-site mt-8">
           <Content />
         </div>

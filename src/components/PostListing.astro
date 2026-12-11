@@ -8,7 +8,7 @@ import EmptyState from './EmptyState.astro';
 
 interface Props {
   title: string;
-  intro: string;
+  intro?: string;
   page: Page<CollectionEntry<'blog'>>;
 }
 const { title, intro, page } = Astro.props;

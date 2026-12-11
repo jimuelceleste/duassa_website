@@ -9,7 +9,7 @@ const groups = await getPeopleByGroup();
 ---
 
 <BaseLayout title="People" description="The people behind our organization." searchable={false}>
-  <PageHeader title="People" intro="Meet the people behind our organization." />
+  <PageHeader title="People" />
   <div class="container-page mt-10 space-y-12">
     {
       groups.map(({ group, label, people }) => (

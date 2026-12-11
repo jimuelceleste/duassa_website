@@ -4,8 +4,9 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import ResearchCard from '../../components/ResearchCard.astro';
+import NewsCard from '../../components/NewsCard.astro';
 import { PEOPLE_GROUPS } from '../../lib/constants';
-import { getPosts, getResearch } from '../../lib/content';
+import { getNews, getPosts, getResearch } from '../../lib/content';
 
 export async function getStaticPaths() {
   const people = await getCollection('people');
@@ -23,6 +24,7 @@ const { name, role, group, photo, email, website, linkedin, program, department,
 const showDepartment = department && !program?.toLowerCase().includes(department.toLowerCase());
 const study = [program, showDepartment && department].filter(Boolean).join(' · ');
 const posts = (await getPosts()).filter((p) => p.data.authors.some((a) => a.id === person.id));
+const news = (await getNews()).filter((n) => n.data.people.some((p) => p.id === person.id));
 const research = (await getResearch()).filter((r) => r.data.members.some((m) => m.id === person.id));
 const links = [
   email && { href: `mailto:${email}`, label: email },
@@ -85,6 +87,14 @@ const links = [
       </div>
     </div>
 
+    {
+      news.length > 0 && (
+        <section class="mt-14">
+          <div class="section-head"><h2 class="section-title">News</h2></div>
+          <div>{news.map((item) => <NewsCard item={item} />)}</div>
+        </section>
+      )
+    }
     {
       research.length > 0 && (
         <section class="mt-14">

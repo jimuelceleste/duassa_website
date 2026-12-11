@@ -155,6 +155,48 @@ collections:
       - { name: draft, label: Draft (hide from the live site), widget: boolean, default: false, required: false }
       - { name: body, label: Content, widget: markdown }
 
+  - name: news
+    label: News
+    label_singular: News item
+    icon: newspaper
+    description: Achievements and milestones of members, such as scholarships and awards.
+    folder: src/content/news
+    create: true
+    slug: '{{slug}}'
+    preview_path: /news/{{slug}}/
+    # Images uploaded here are saved in public/uploads/news/.
+    media_folder: /public/uploads/news
+    public_folder: /uploads/news
+    summary: '{{title}} · {{date}}{{draft | ternary(" (draft)", "")}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, default: '{{now}}' }
+      - { name: month_only, label: Show month only, widget: boolean, default: false, required: false, hint: 'Shows "August 2026" instead of the full date. Use it when the exact day is not known.' }
+      - { name: summary, label: Summary, widget: text, required: false, hint: 'One sentence shown in lists and link previews.' }
+      - { name: image, label: Photo, widget: image, required: false, hint: 'Shown in a circle. A square photo of the person works best.' }
+      - { name: image_alt, label: Photo description, widget: string, required: false, hint: 'Describe the photo for screen readers.' }
+      - name: people
+        label: Members featured
+        widget: relation
+        collection: people
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+        hint: 'Links the news to their People page. Leave empty if they are not listed on the People page.'
+      - name: awards
+        label: Awards
+        label_singular: Award
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Award name, widget: string }
+          - { name: url, label: Learn more link, widget: string, required: false }
+      - { name: draft, label: Draft (hide from the live site), widget: boolean, default: false, required: false }
+      - { name: body, label: Content, widget: markdown }
+
   - name: events
     label: Events
     label_singular: Event

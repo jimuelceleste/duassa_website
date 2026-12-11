@@ -71,6 +71,28 @@ const blog = defineCollection({
   }),
 });
 
+/** News: achievements and milestones of members, such as scholarships and awards. */
+const news = defineCollection({
+  loader: markdown('news'),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    /** Show "August 2026" instead of the full date, when only the month is known. */
+    month_only: z.boolean().default(false),
+    summary: optionalText,
+    image: optionalText,
+    image_alt: optionalText,
+    /** Members the news is about, linked to their People entries. */
+    people: z.array(reference('people')).nullish().transform((v) => v ?? []),
+    /** Awards or scholarships mentioned, each with an optional "learn more" link. */
+    awards: z
+      .array(z.object({ name: z.string(), url: optionalText }))
+      .nullish()
+      .transform((v) => v ?? []),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const events = defineCollection({
   loader: markdown('events'),
   schema: z.object({
@@ -108,4 +130,4 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { pages, people, blog, events, research };
+export const collections = { pages, people, news, blog, events, research };

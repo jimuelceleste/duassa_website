@@ -23,7 +23,7 @@ backend:
 site_url: https://duassa.org
 display_url: https://duassa.org
 logo:
-  src: /logo.svg
+  src: /logo.png
 
 # Uploaded images and files go here and are served from /uploads/...
 media_folder: public/uploads

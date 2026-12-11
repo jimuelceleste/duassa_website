@@ -5,28 +5,35 @@
  * Brand colours and fonts. Change these to restyle the whole site.
  * Each colour is used as e.g. bg-brand-900, text-accent-400, border-rule.
  *
- * brand:  the dark green from the logo, with lighter shades for links and hovers.
- * accent: the gold from the logo. Use sparingly (thin lines, small markers).
- * paper:  the warm off-white page background; paper-dark for the footer and panels.
+ * brand:  deep blue, a darker shade of the logo's blue circle, with lighter shades for links and hovers.
+ * accent: warm gold from the logo's yellow circle. Use sparingly (thin lines, small markers).
+ * paper:  the warm off-white page background; paper-dark for page headers and panels.
  * rule:   hairlines between sections and list rows.
  * slate:  Tailwind's default slate greys, replaced with warm greys that suit the paper.
+ * logo-*: the four pastel circles of the logo, used for the circles in page headers.
+ * radius-sm: corner rounding of cards, images, inputs and panels (class rounded-sm).
  */
 @theme {
-  --color-brand-50: #f1f5f2;
-  --color-brand-100: #dce7df;
-  --color-brand-200: #b9cfbf;
-  --color-brand-500: #2e6b42;
-  --color-brand-600: #1d5c32;
-  --color-brand-700: #0b4a22;
-  --color-brand-800: #053d18;
-  --color-brand-900: #00320f;
+  --color-brand-50: #eef3fb;
+  --color-brand-100: #dbe6f7;
+  --color-brand-200: #b7cbec;
+  --color-brand-500: #3c64ad;
+  --color-brand-600: #2c5299;
+  --color-brand-700: #22437f;
+  --color-brand-800: #1b376a;
+  --color-brand-900: #162c57;
 
-  --color-accent-400: #ffc20f;
-  --color-accent-500: #e5aa00;
+  --color-accent-400: #f0a92e;
+  --color-accent-500: #d98f12;
 
-  --color-paper: #fbfaf7;
-  --color-paper-dark: #f3f1ec;
-  --color-rule: #e3e0d8;
+  --color-paper: #fffdf9;
+  --color-paper-dark: #f6f3ee;
+  --color-rule: #ece6dc;
+
+  --color-logo-blue: #a9c1ee;
+  --color-logo-pink: #f4a0a0;
+  --color-logo-yellow: #fad66e;
+  --color-logo-grey: #bdbdbd;
 
   --color-slate-100: #f3f1ec;
   --color-slate-200: #e3e0d8;
@@ -38,7 +45,9 @@
   --color-slate-800: #2f3530;
   --color-slate-900: #1c211d;
 
-  --font-sans: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 0.875rem;
 }
 
 @layer base {
@@ -61,7 +70,7 @@
   @apply inline-flex items-center gap-2 rounded-sm px-5 py-2.5 text-sm font-semibold transition-colors;
 }
 @utility btn-primary {
-  @apply btn bg-brand-900 text-white hover:bg-brand-700;
+  @apply btn rounded-full bg-brand-900 px-6 text-white hover:bg-brand-700;
 }
 @utility btn-secondary {
   @apply btn border border-slate-300 text-brand-900 hover:border-brand-900;
@@ -74,16 +83,44 @@
 @utility eyebrow {
   @apply text-[0.7rem] font-semibold tracking-[0.14em] text-brand-600 uppercase;
 }
-/* Section heading row: bold title on the left, link on the right, fine green rule beneath. */
+/* Section heading row: title on the left, link on the right. */
 @utility section-head {
-  @apply flex items-end justify-between gap-4 border-b border-brand-900 pb-2;
+  @apply flex items-end justify-between gap-4 pb-3;
 }
+/* Section title, led by a small dot in the four logo colours. */
 @utility section-title {
-  @apply text-2xl font-bold tracking-[0.01em] text-brand-900 md:text-[1.75rem];
+  @apply flex items-center gap-2.5 text-2xl font-bold text-brand-900 md:text-[1.75rem];
+  &::before {
+    content: '';
+    @apply size-3 shrink-0 rounded-full;
+    background: conic-gradient(
+      var(--color-logo-blue) 0 25%,
+      var(--color-logo-pink) 0 50%,
+      var(--color-logo-yellow) 0 75%,
+      var(--color-logo-grey) 0
+    );
+  }
+}
+/*
+ * Page header band: four overlapping translucent circles on the right, like the logo.
+ * Shown only on wide screens (1280px and up), so they never sit behind the text.
+ * --circle sets their size: larger on the home page, smaller on other pages.
+ */
+@utility hero-circles {
+  --circle: 44px;
+  --circle-inset: 64px;
+  @apply bg-paper-dark;
+  @variant xl {
+    background-image:
+      radial-gradient(circle at calc(100% - var(--circle-inset) - var(--circle) * 2.3) calc(50% - var(--circle) * 0.7), color-mix(in srgb, var(--color-logo-blue) 70%, transparent) 0 var(--circle), transparent calc(var(--circle) + 1px)),
+      radial-gradient(circle at calc(100% - var(--circle-inset) - var(--circle)) calc(50% - var(--circle) * 0.7), color-mix(in srgb, var(--color-logo-pink) 55%, transparent) 0 var(--circle), transparent calc(var(--circle) + 1px)),
+      radial-gradient(circle at calc(100% - var(--circle-inset) - var(--circle) * 2.3) calc(50% + var(--circle) * 0.7), color-mix(in srgb, var(--color-logo-yellow) 60%, transparent) 0 var(--circle), transparent calc(var(--circle) + 1px)),
+      radial-gradient(circle at calc(100% - var(--circle-inset) - var(--circle)) calc(50% + var(--circle) * 0.7), color-mix(in srgb, var(--color-logo-grey) 45%, transparent) 0 var(--circle), transparent calc(var(--circle) + 1px));
+  }
 }
 /* One row in a list of posts, events or research: label column on the left, content on the right. */
 @utility entry {
-  @apply relative grid gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-[13rem_1fr];
+  @apply relative grid gap-x-10 gap-y-1 border-b border-dashed border-rule py-5 md:grid-cols-[13rem_1fr];
 }
 @utility entry-title {
   @apply text-xl leading-snug font-medium text-brand-900;
@@ -120,7 +157,7 @@
   --pagefind-ui-border: var(--color-slate-300);
   --pagefind-ui-tag: var(--color-paper-dark);
   --pagefind-ui-border-width: 1px;
-  --pagefind-ui-border-radius: 2px;
+  --pagefind-ui-border-radius: 12px;
   --pagefind-ui-font: var(--font-sans);
 }
 #search mark {

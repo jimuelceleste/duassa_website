@@ -5,21 +5,21 @@ import { NAV } from '../lib/nav';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-16 border-t border-rule bg-paper-dark text-slate-500">
+<footer class="mt-16 bg-brand-900 text-brand-100">
   <div class="container-page grid gap-8 py-10 md:grid-cols-3">
     <div>
-      <p class="text-lg font-bold tracking-wide text-brand-900">{settings.full_name}</p>
+      <p class="text-lg font-bold tracking-wide text-white">{settings.full_name}</p>
     </div>
     <nav aria-label="Footer">
       <ul class="grid grid-cols-2 gap-2 text-sm">
-        {NAV.map((item) => <li><a href={item.href} class="hover:text-brand-900">{item.label}</a></li>)}
+        {NAV.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
       </ul>
     </nav>
   </div>
-  <div class="border-t border-rule">
+  <div class="border-t border-white/15">
     <div class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 text-xs">
-      <p class="text-slate-500">© {year} {settings.full_name}. All rights reserved.</p>
-      <p class="text-slate-400">Developed by <a href="https://github.com/jimuelceleste" rel="noopener" class="hover:text-brand-900 hover:underline">Jimuel Celeste, Jr.</a></p>
+      <p class="text-brand-100/80">© {year} {settings.full_name}. All rights reserved.</p>
+      <p class="text-brand-200/60">Developed by <a href="https://github.com/jimuelceleste" rel="noopener" class="hover:text-white hover:underline">Jimuel Celeste, Jr.</a></p>
     </div>
   </div>
 </footer>

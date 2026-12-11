@@ -55,6 +55,10 @@ singletons:
       - { name: tagline, label: Tagline, widget: string, required: false, hint: 'The large heading on the home page.' }
       - { name: description, label: Site description, widget: text, required: false, hint: 'Used by search engines and link previews.' }
       - { name: home_intro, label: Home page introduction, widget: text, required: false }
+      - { name: home_photo, label: Home page photo, widget: image, required: false, hint: 'The large photo beside the heading on the home page, e.g. a group photo. A landscape photo (4:3) works best.' }
+      - { name: home_photo_alt, label: Home page photo description, widget: string, required: false, hint: 'Describe the photo for people using screen readers.' }
+      - { name: home_photo_2, label: Second home page photo, widget: image, required: false, hint: 'Optional smaller photo overlapping the corner of the main one. A landscape photo (4:3) works best.' }
+      - { name: home_photo_2_alt, label: Second home page photo description, widget: string, required: false }
       - { name: email, label: Contact email, widget: string, required: false }
       - { name: address, label: Mailing address, widget: text, required: false }
       - name: timezone

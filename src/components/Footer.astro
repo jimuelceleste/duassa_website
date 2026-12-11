@@ -6,12 +6,10 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="mt-16 bg-brand-900 text-brand-100">
-  <div class="container-page grid gap-8 py-10 md:grid-cols-3">
-    <div>
-      <p class="text-lg font-bold tracking-wide text-white">{settings.full_name}</p>
-    </div>
-    <nav aria-label="Footer">
-      <ul class="grid grid-cols-2 gap-2 text-sm">
+  <div class="container-page py-10">
+    <p class="text-lg font-bold tracking-wide text-white">{settings.full_name}</p>
+    <nav aria-label="Footer" class="mt-5">
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:flex sm:flex-wrap sm:justify-between">
         {NAV.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
       </ul>
     </nav>

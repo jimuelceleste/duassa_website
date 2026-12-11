@@ -11,6 +11,12 @@ const schema = z.object({
   tagline: z.string().default(''),
   description: z.string().default(''),
   home_intro: z.string().default(''),
+  /** Main photo in the home page header, e.g. a group photo. Leave empty to show no photos. */
+  home_photo: z.string().nullish().transform((v) => v ?? ''),
+  home_photo_alt: z.string().nullish().transform((v) => v ?? ''),
+  /** Smaller photo overlapping the main one. Optional. */
+  home_photo_2: z.string().nullish().transform((v) => v ?? ''),
+  home_photo_2_alt: z.string().nullish().transform((v) => v ?? ''),
   email: z.string().default(''),
   address: z.string().nullish().transform((v) => v ?? ''),
   /** IANA time zone used to display event times, e.g. America/Edmonton. */

@@ -20,7 +20,7 @@ const tabs = [
 ---
 
 <PageHeader title={title} intro={intro}>
-<nav aria-label="Post type" class="mt-8 flex gap-6">
+<nav aria-label="Post type" class="mt-6 flex gap-6">
   {
     tabs.map((tab) => (
       <a
@@ -35,7 +35,7 @@ const tabs = [
 </nav>
 </PageHeader>
 
-<div class="container-page mt-6">
+<div class="container-page mt-4">
   <div>
     {page.data.map((post) => <PostCard post={post} />)}
   </div>

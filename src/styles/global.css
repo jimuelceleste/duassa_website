@@ -76,14 +76,14 @@
 }
 /* Section heading row: bold title on the left, link on the right, fine green rule beneath. */
 @utility section-head {
-  @apply flex items-end justify-between gap-4 border-b border-brand-900 pb-3;
+  @apply flex items-end justify-between gap-4 border-b border-brand-900 pb-2;
 }
 @utility section-title {
   @apply text-2xl font-bold tracking-[0.01em] text-brand-900 md:text-[1.75rem];
 }
 /* One row in a list of posts, events or research: label column on the left, content on the right. */
 @utility entry {
-  @apply relative grid gap-x-10 gap-y-2 border-b border-rule py-7 md:grid-cols-[13rem_1fr];
+  @apply relative grid gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-[13rem_1fr];
 }
 @utility entry-title {
   @apply text-xl leading-snug font-medium text-brand-900;

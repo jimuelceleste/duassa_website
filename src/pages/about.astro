@@ -12,7 +12,7 @@ const { title, description, hero_image } = page.data;
 
 <BaseLayout title={title} description={description} image={hero_image}>
   <PageHeader title={title} intro={description} />
-  <div class="container-page mt-12">
+  <div class="container-page mt-10">
     {hero_image && <img src={withBase(hero_image)} alt="" class="mb-10 max-h-[28rem] w-full rounded-sm object-cover" />}
     <div class="prose-site mx-auto max-w-3xl">
       <Content />

@@ -21,7 +21,7 @@ const { title, date, summary, cover, cover_alt, type, pinned } = post.data;
       <h3 class="entry-title">
         <a href={withBase(`/blog/${post.id}/`)} class="entry-link">{title}</a>
       </h3>
-      {summary && <p class="mt-2 line-clamp-3 leading-relaxed text-slate-500">{summary}</p>}
+      {summary && <p class="mt-1 line-clamp-3 leading-relaxed text-slate-500">{summary}</p>}
     </div>
     {cover && <img src={withBase(cover)} alt={cover_alt ?? ''} loading="lazy" class="hidden aspect-[4/3] w-40 shrink-0 rounded-sm object-cover sm:block" />}
   </div>

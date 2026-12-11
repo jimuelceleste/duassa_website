@@ -29,7 +29,7 @@ const links = [
 ---
 
 <BaseLayout title={name} description={role ? `${name}, ${role}` : name} image={photo}>
-  <div class="container-page mt-12">
+  <div class="container-page mt-10">
     <a href={withBase('/people/')} class="link-quiet">← All people</a>
     <div class="mt-6 grid gap-10 md:grid-cols-[16rem_1fr]">
       <div>
@@ -54,7 +54,7 @@ const links = [
 
     {
       research.length > 0 && (
-        <section class="mt-20">
+        <section class="mt-14">
           <div class="section-head"><h2 class="section-title">Research</h2></div>
           <div>{research.map((item) => <ResearchCard item={item} />)}</div>
         </section>
@@ -62,7 +62,7 @@ const links = [
     }
     {
       posts.length > 0 && (
-        <section class="mt-20">
+        <section class="mt-14">
           <div class="section-head"><h2 class="section-title">Posts</h2></div>
           <div>{posts.map((post) => <PostCard post={post} />)}</div>
         </section>

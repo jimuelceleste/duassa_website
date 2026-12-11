@@ -4,7 +4,7 @@ import { settings } from '../lib/settings';
 import { NAV } from '../lib/nav';
 
 const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(href) || (href === withBase('/blog/') && path.startsWith(withBase('/announcements/')));
+const isActive = (href: string) => path.startsWith(href);
 ---
 
 <header class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur">

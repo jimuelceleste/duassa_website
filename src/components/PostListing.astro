@@ -1,5 +1,4 @@
 ---
-import { withBase } from '../lib/url';
 import type { Page } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import PageHeader from './PageHeader.astro';
@@ -12,28 +11,9 @@ interface Props {
   page: Page<CollectionEntry<'blog'>>;
 }
 const { title, intro, page } = Astro.props;
-const path = Astro.url.pathname;
-const tabs = [
-  { href: withBase('/blog/'), label: 'All posts' },
-  { href: withBase('/announcements/'), label: 'Announcements' },
-];
 ---
 
-<PageHeader title={title} intro={intro}>
-<nav aria-label="Post type" class="mt-6 flex gap-6">
-  {
-    tabs.map((tab) => (
-      <a
-        href={tab.href}
-        aria-current={path.startsWith(tab.href) ? 'page' : undefined}
-        class:list={['pb-1 text-sm font-medium', path.startsWith(tab.href) ? 'text-brand-900 shadow-[inset_0_-2px_0_var(--color-brand-900)]' : 'text-slate-500 hover:text-brand-900']}
-      >
-        {tab.label}
-      </a>
-    ))
-  }
-</nav>
-</PageHeader>
+<PageHeader title={title} intro={intro} />
 
 <div class="container-page mt-4">
   <div>

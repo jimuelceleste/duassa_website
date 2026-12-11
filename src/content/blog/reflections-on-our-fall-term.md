@@ -1,14 +1,12 @@
 ---
 title: Reflections on our fall term
 date: 2026-11-28
-type: blog
 summary: A look back at what our members accomplished this term.
 cover: ''
 cover_alt: ''
 authors: []
 tags:
   - community
-pinned: false
 draft: false
 ---
 

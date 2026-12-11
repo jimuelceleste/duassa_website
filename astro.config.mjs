@@ -16,6 +16,8 @@ const base = siteUrl.pathname.replace(/\/+$/, '') || '/';
 export default defineConfig({
   site: siteUrl.origin,
   base,
+  // Announcements are now part of News.
+  redirects: { '/announcements/': `${base.replace(/\/$/, '')}/news/` },
   // Keep the CMS admin panel out of the sitemap.
   integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
   markdown: {

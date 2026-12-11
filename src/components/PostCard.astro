@@ -7,13 +7,11 @@ interface Props {
   post: CollectionEntry<'blog'>;
 }
 const { post } = Astro.props;
-const { title, date, summary, cover, cover_alt, type, pinned } = post.data;
+const { title, date, summary, cover, cover_alt } = post.data;
 ---
 
 <article class="entry">
-  <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 md:flex-col md:items-start md:pt-1.5">
-    {type === 'announcement' && <span class="eyebrow">Announcement</span>}
-    {pinned && <span class="eyebrow">Pinned</span>}
+  <p class="text-xs text-slate-500 md:pt-1.5">
     <time datetime={date.toISOString()}>{formatDate(date)}</time>
   </p>
   <div class="flex gap-6">

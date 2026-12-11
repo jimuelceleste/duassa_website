@@ -1,6 +1,6 @@
 ---
-title: About Us
-description: Who we are, what we do, and how to get involved.
+title: DOST-University of Alberta Student Scholars Association
+description: The mission of the DOST-UAlberta Scholars Association is to provide a supportive and enriching environment for graduate students from the Philippines, particularly those benefiting from DOST-SEI scholarships.
 hero_image: ''
 ---
 

@@ -9,7 +9,7 @@ const isActive = (href: string) => path.startsWith(href) || (href === withBase('
 
 <header class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur">
   <div class="container-page flex h-16 items-center justify-between gap-4">
-    <a href={withBase('/')} class="flex items-center gap-2.5 font-serif text-xl font-bold text-brand-900">
+    <a href={withBase('/')} class="flex items-center gap-2.5 text-xl font-bold tracking-wide text-brand-900">
       <img src={withBase('/logo.png')} alt="" width="48" height="48" class="h-12 w-12" />
       <span>{settings.site_name}</span>
     </a>

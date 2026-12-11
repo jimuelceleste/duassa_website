@@ -20,12 +20,12 @@ const initials = name
     photo ? (
       <img src={withBase(photo)} alt="" loading="lazy" class="h-28 w-28 rounded-full border border-rule object-cover" />
     ) : (
-      <div class="flex h-28 w-28 items-center justify-center rounded-full border border-rule bg-paper-dark font-serif text-2xl text-brand-900" aria-hidden="true">
+      <div class="flex h-28 w-28 items-center justify-center rounded-full border border-rule bg-paper-dark text-2xl font-semibold text-brand-900" aria-hidden="true">
         {initials}
       </div>
     )
   }
-  <h3 class="mt-4 font-serif text-lg text-brand-900">
+  <h3 class="mt-4 text-lg font-semibold text-brand-900">
     <a href={withBase(`/people/${person.id}/`)} class="entry-link">{name}</a>
   </h3>
   {role && <p class="mt-0.5 text-sm text-slate-500">{role}</p>}

@@ -136,7 +136,7 @@ public: it only allows sending messages to your inbox.
 - Update **Site settings**: name, tagline, email and social links.
 - The logo is `public/logo.png`; the browser-tab icon is `public/favicon.svg`.
 - Brand colours are at the top of `src/styles/global.css` (`--color-brand-*`, `--color-accent-*`, `--color-paper*`).
-- Fonts are Libre Caslon Text (headings) and Libre Franklin (text), installed from npm and served with the site. Change them with `--font-serif` and `--font-sans` in the same file.
+- The font is Barlow, installed from npm and served with the site. Change it with `--font-sans` in the same file.
 
 ---
 

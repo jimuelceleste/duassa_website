@@ -38,8 +38,7 @@
   --color-slate-800: #2f3530;
   --color-slate-900: #1c211d;
 
-  --font-sans: 'Libre Franklin Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
@@ -75,26 +74,26 @@
 @utility eyebrow {
   @apply text-[0.7rem] font-semibold tracking-[0.14em] text-brand-600 uppercase;
 }
-/* Section heading row: serif title on the left, link on the right, fine green rule beneath. */
+/* Section heading row: bold title on the left, link on the right, fine green rule beneath. */
 @utility section-head {
   @apply flex items-end justify-between gap-4 border-b border-brand-900 pb-3;
 }
 @utility section-title {
-  @apply font-serif text-2xl text-brand-900 md:text-[1.75rem];
+  @apply text-2xl font-bold tracking-[0.01em] text-brand-900 md:text-[1.75rem];
 }
 /* One row in a list of posts, events or research: label column on the left, content on the right. */
 @utility entry {
   @apply relative grid gap-x-10 gap-y-2 border-b border-rule py-7 md:grid-cols-[13rem_1fr];
 }
 @utility entry-title {
-  @apply font-serif text-xl leading-snug text-brand-900;
+  @apply text-xl leading-snug font-medium text-brand-900;
 }
 /* Title link that covers the whole row; gold underline on hover. */
 @utility entry-link {
   @apply decoration-accent-400 decoration-2 underline-offset-4 after:absolute after:inset-0 hover:underline;
 }
 @utility prose-site {
-  @apply prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:decoration-brand-200 prose-a:underline-offset-3 hover:prose-a:decoration-brand-600 prose-blockquote:font-serif prose-blockquote:font-normal prose-blockquote:border-l-2 prose-img:rounded-sm;
+  @apply prose max-w-none prose-headings:font-bold prose-a:decoration-brand-200 prose-a:underline-offset-3 hover:prose-a:decoration-brand-600 prose-blockquote:font-normal prose-blockquote:border-l-2 prose-img:rounded-sm;
 }
 /* Article text colours. Kept outside the utility so the typography plugin defaults do not override them. */
 .prose-site {

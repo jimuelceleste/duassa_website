@@ -25,7 +25,7 @@ const isPast = (end ?? start).valueOf() < Date.now();
     <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_20rem]">
       <div>
         {isPast && <p class="eyebrow text-slate-500">Past event</p>}
-        <h1 class="mt-2 font-serif text-4xl leading-tight tracking-tight text-brand-900 md:text-5xl">{title}</h1>
+        <h1 class="mt-2 font-bold text-4xl leading-tight tracking-tight text-brand-900 md:text-5xl">{title}</h1>
         {summary && <p class="mt-4 text-lg text-slate-500">{summary}</p>}
         {poster && <img src={withBase(poster)} alt="" class="mt-8 w-full rounded-sm object-cover" />}
         <div class="prose-site mt-8">
